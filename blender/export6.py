@@ -2,9 +2,9 @@ import bpy,bmesh,math,random,json,os,time
 import numpy as np
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
-D='D:/Downloads/Fursan_School/v5';OUT=D+'/web_data';os.makedirs(OUT,exist_ok=True);t0=time.time()
+D='D:/Downloads/Fursan_School/v6';OUT=D+'/web_data';os.makedirs(OUT,exist_ok=True);t0=time.time()
 S=bpy.data.scenes['Fursan_V2'];bpy.context.window.scene=S
-SM={'frame','sash','grille','door','dwood','metal','acbox','acgrill','tank','blk','yel','wood','net','netw','rim','board','letters','lorange','flag','lampw','glassA','glassB','glassD','steelc','steeld','spurple','sgreen','spink','sorange','kgreen','tcap','leaf','leaf2','bark','kdark','orange','gold','glassC','dblue','fblk','fblue','fsky','btl','bcap','coolr','coolr2','bask','kred','pinkc','sn1','sn2','sn3','sn4','sn5','rowg','screenb','alud','led','crtb','orangej','purpj','mgreen','lblue','silv','redl','crt','crt2','coolrb','peach','fblue2','orange2','lime2','cbeige','brown'}
+SM={'frame','sash','grille','door','dwood','metal','acbox','acgrill','tank','blk','yel','wood','net','netw','rim','board','letters','lorange','flag','lampw','glassA','glassB','glassD','steelc','steeld','spurple','sgreen','spink','sorange','kgreen','tcap','leaf','leaf2','bark','kdark','orange','gold','glassC','dblue','fblk','fblue','fsky','btl','bcap','coolr','coolr2','bask','kred','pinkc','sn1','sn2','sn3','sn4','sn5','rowg','screenb','alud','led','crtb','orangej','purpj','mgreen','lblue','silv','redl','crt','crt2','coolrb','peach','fblue2','orange2','lime2','cbeige','brown','barr','binc','goldp','mbrick','lbrick','sgreen2','spink2','binb','bing'}
 lv,lf,lm,ls,lg=[],[],[],[],[];mats=[];small={};allv,allf=[],[]
 dg=bpy.context.evaluated_depsgraph_get()
 objs=[o for o in S.objects if o.get('fv') and o.type in('MESH','CURVE') and not o.name.startswith(('FV_ground','FV_LM','FV_Grass','FV_Flag','FV_CDoor'))];acs=[o for o in objs if o.data.name=='FV_AC'];objs=[o for o in objs if o not in acs]
@@ -17,7 +17,7 @@ for o in objs:
             c=sum((vs[i] for i in p.vertices),V())/len(p.vertices);b0=len(lv);lv+=[vs[i] for i in p.vertices];lf.append(tuple(range(b0,b0+len(p.vertices))));lm.append(mats.index(mt));ls.append(p.use_smooth);lg.append(1 if 15.4<c.x<90.6 and 15.4<c.y<43.9 and c.z<21 else 0)
         else: small.setdefault(mt,[]).append(([vs[i] for i in p.vertices],[(nm@V(cn[l].vector)).normalized() for l in p.loop_indices]))
     ev.to_mesh_clear()
-bvh=BVHTree.FromPolygons(allv,allf);random.seed(3);dirs=[V((random.gauss(0,1),random.gauss(0,1),random.gauss(0,1))).normalized() for _ in range(12)]
+bvh=BVHTree.FromPolygons(allv,allf);random.seed(3);dirs=[V((random.gauss(0,1),random.gauss(0,1),random.gauss(0,1))).normalized() for _ in range(28)]
 keep=[]
 for i,f in enumerate(lf):
     p=[lv[k] for k in f];n=V()
@@ -27,7 +27,7 @@ for i,f in enumerate(lf):
     ar=n.length/2;n.normalize();c=sum(p,V())/len(p)
     if n.z<-.9 and c.z<.04: keep.append(False);continue
     m=8 if ar>1 else 4   # عينات كثيرة على الأوجه الكبيرة حتى لا يُحذف وجه ظاهر جزئيا
-    if len(p)==4: pts=[(p[0].lerp(p[1],(a+.5)/m)).lerp(p[3].lerp(p[2],(a+.5)/m),(b+.5)/m) for a in range(m) for b in range(m)]
+    if len(p)==4: pts=[c]+[(p[0].lerp(p[1],a_)).lerp(p[3].lerp(p[2],a_),b_) for a_,b_ in ((random.random(),random.random()) for _ in range(160 if ar>1 else 48))]   # عشوائية: النقاط المنتظمة كانت تقع كلها خلف الأعمدة
     else: pts=[c]+[c.lerp(k,.8) for k in p]+[c.lerp(k,.4) for k in p]
     vis=False
     for q in pts:
@@ -36,7 +36,7 @@ for i,f in enumerate(lf):
             if d.dot(n)<0: d=-d
             h=bvh.ray_cast(o,d)
             if h[0] is not None and h[1].dot(d)>0: back+=1
-        if back<len(dirs)*.5: vis=True;break
+        if back<len(dirs)-2: vis=True;break
     keep.append(vis)
 info={'faces':len(lf),'kept':sum(keep),'t_cull':round(time.time()-t0,1),'mats':mats,'small':{k:len(v) for k,v in small.items()}}
 MATS=bpy.data.materials

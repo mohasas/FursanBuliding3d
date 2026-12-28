@@ -2,7 +2,7 @@
 import bpy,math,random,json,os
 from mathutils import Vector as V
 D='D:/Downloads/Fursan_School/v4'
-D5='D:/Downloads/Fursan_School/v5'
+D5='D:/Downloads/Fursan_School/v6'
 random.seed(7);SN='Fursan_V2'
 S=bpy.data.scenes.get(SN) or bpy.data.scenes.new(SN);bpy.context.window.scene=S
 for o in [o for o in bpy.data.objects if o.get('fv')]: bpy.data.objects.remove(o)
@@ -20,21 +20,21 @@ MAT=dict(  # اسم:(لون, خشونة, نوع, معدن)
  white=((.80,.795,.785),.8,'plaster'),grayw=((.60,.59,.58),.8,'plaster'),wallw=((.80,.795,.80),.85,'plaster'),wall2=((.60,.585,.60),.85,'plaster'),
  coral=((.86,.47,.33),.7,'siding'),coralp=((.90,.57,.40),.75,'plaster'),lime=((.90,.86,.52),.5,'fin'),purple=((.80,.70,.78),.5,'fin'),
  limew=((.87,.84,.53),.8,'plaster'),creamw=((.90,.77,.48),.8,'plaster'),taupe=((.575,.54,.555),.85,'panel'),beige=((.85,.82,.805),.85,'panel'),
- creamo=((.96,.80,.56),.8,'plaster'),plime=((.90,.90,.50),.75,'plaster'),nwall=((.58,.585,.61),.85,'bigpanel'),
+ creamo=((.93,.80,.59),.8,'plaster'),plime=((.89,.89,.60),.75,'plaster'),nwall=((.60,.605,.635),.85,'plaster'),
  roof=((.66,.655,.645),.95,'roof'),cope=((.76,.77,.76),.7,'plain'),cap=((.60,.625,.61),.6,'plain'),
  granite=((.67,.67,.68),.35,'gtile'),gdark=((.10,.105,.11),.25,'gwall'),marble=((.90,.90,.89),.15,'marble'),mtrim=((.07,.11,.09),.15,'plain'),terrazzo=((.86,.855,.84),.4,'speck'),
- paver=((.55,.545,.54),.9,'paver'),conc=((.80,.79,.765),.88,'conc'),curb=((.74,.73,.71),.88,'conc'),grass=((.40,.55,.16),.95,'grass'),turf=((.40,.66,.18),.95,'turf'),
- green=((.20,.37,.27),.42,'court'),red=((.50,.13,.17),.42,'court'),lw=((.94,.94,.92),.6,'plain'),ly=((.93,.80,.30),.6,'plain'),
- fabric=((.80,.75,.67),.9,'fabric'),steelc=((.93,.90,.80),.45,'plain'),tilered=((.45,.22,.17),.7,'plain'),
- frame=((.27,.28,.29),.45,'plain'),sash=((.36,.37,.38),.4,'plain'),grille=((.93,.93,.92),.45,'plain'),door=((.74,.725,.70),.42,'plain'),dwood=((.22,.10,.07),.4,'plain'),
+ paver=((.55,.545,.54),.9,'paver'),conc=((.80,.79,.765),.88,'conc'),curb=((.74,.73,.71),.88,'conc'),grass=((.40,.55,.16),.95,'grass'),turf=((.40,.54,.215),.95,'turf'),
+ green=((.30,.47,.365),0.3,'court'),red=((.565,.185,.24),0.32,'court'),lw=((.94,.94,.92),.6,'plain'),ly=((.93,.80,.30),.6,'plain'),
+ fabric=((.80,.75,.67),.9,'fabric'),steelc=((.90,.88,.80),.45,'plain'),tilered=((.45,.22,.17),.7,'plain'),
+ frame=((.27,.28,.29),.45,'plain'),sash=((.36,.37,.38),.4,'plain'),grille=((.93,.93,.92),.45,'plain'),door=((.70,.69,.68),.42,'plain'),dwood=((.22,.10,.07),.4,'plain'),
  metal=((.74,.75,.76),.35,'plain',.7),shutter=((.66,.675,.665),.45,'shutter'),acbox=((.86,.86,.84),.5,'plain'),acgrill=((.16,.16,.17),.6,'plain'),tank=((.86,.90,.96),.35,'plain'),
- blk=((.05,.05,.055),.4,'plain'),yel=((.96,.74,.05),.45,'plain'),wood=((.60,.38,.20),.55,'wood'),net=((.10,.48,.25),.8,'plain'),netw=((.92,.92,.92),.8,'plain'),rim=((.82,.16,.07),.4,'plain'),board=((.95,.95,.96),.2,'plain'),
+ blk=((.05,.05,.055),.4,'plain'),yel=((.96,.74,.05),.45,'plain'),wood=((.78,.57,.36),.55,'wood'),net=((.10,.48,.25),.8,'plain'),netw=((.92,.92,.92),.8,'plain'),rim=((.82,.16,.07),.4,'plain'),board=((.95,.95,.96),.2,'plain'),
  letters=((.97,.97,.97),.35,'plain'),lorange=((.70,.24,.05),.5,'plain'),flag=((.0,.42,.20),.7,'plain'),lampw=((1,.98,.92),.3,'plain'),
  glassA=((.05,.16,.36),.05,'glass'),glassB=((.06,.16,.33),.05,'glass'),glassD=((.05,.07,.08),.05,'glass'),
- steeld=((.40,.415,.43),.42,'plain',.35),spurple=((.40,.15,.47),.45,'plain'),sgreen=((.56,.72,.22),.45,'plain'),asph=((.36,.345,.33),.92,'asph'),mosaic=((.89,.89,.88),.35,'mosaic'),greige=((.66,.625,.61),.86,'plaster'),spink=((.50,.17,.40),.45,'plain'),sorange=((.80,.26,.06),.45,'plain'),tcap=((.87,.87,.87),.7,'plain'),kgreen=((.01,.21,.085),.7,'plain'),
+ steeld=((.40,.415,.43),.42,'plain',.35),spurple=((.40,.15,.47),.45,'plain'),sgreen=((.56,.72,.22),.45,'plain'),asph=((.36,.345,.33),.92,'asph'),mosaic=((.89,.89,.88),.35,'mosaic'),greige=((.57,.56,.575),.86,'plaster'),spink=((.50,.17,.40),.45,'plain'),sorange=((.80,.26,.06),.45,'plain'),tcap=((.87,.87,.87),.7,'plain'),kgreen=((.01,.21,.085),.7,'plain'),
  gsid=((.60,.61,.61),.75,'siding'),wpan=((.70,.69,.71),.85,'panel'),taupel=((.50,.515,.55),.8,'panel'),beigel=((.52,.53,.56),.8,'panel'),pad=((.25,.29,.36),.7,'plain'),byel=((.93,.85,.50),.8,'plaster'),bframe=((.66,.615,.645),.8,'plaster'),louv=((.83,.83,.82),.45,'plain'),kdark=((.22,.22,.23),.8,'plain'),leaf=((.17,.29,.08),.55,'plain'),leaf2=((.28,.40,.12),.55,'plain'),bark=((.42,.36,.28),.9,'plain'),orange=((.93,.27,.05),.4,'plain'),gold=((.62,.44,.10),.35,'plain',.5),glassC=((.45,.55,.55),.03,'clear'),dblue=((.42,.56,.70),.7,'plain'),
  ctile=((.86,.875,.885),.16,'ctile'),ftile=((.74,.735,.72),.2,'ftile'),ceil=((.84,.84,.83),.9,'ceil'),cbeige=((.86,.82,.72),.45,'plain'),mbeige=((.74,.66,.52),.2,'marble'),cwhite=((.89,.88,.85),.4,'plain'),fblk=((.045,.047,.05),.3,'plain'),fblue=((.05,.10,.30),.3,'plain'),fsky=((.35,.62,.82),.35,'plain'),btl=((.55,.72,.86),.12,'plain'),bcap=((.10,.35,.75),.4,'plain'),coolr=((.42,.44,.47),.5,'plain'),coolr2=((.30,.32,.35),.5,'plain'),crt=((.88,.87,.85),.75,'plain'),crtb=((.25,.48,.72),.6,'plain'),bask=((.16,.10,.08),.6,'plain'),kred=((.62,.04,.05),.2,'plain'),pinkc=((.78,.25,.58),.4,'plain'),sn1=((.80,.13,.12),.35,'plain'),sn2=((.93,.72,.12),.35,'plain'),sn3=((.20,.42,.74),.35,'plain'),sn4=((.42,.18,.50),.35,'plain'),sn5=((.50,.30,.16),.35,'plain'),rowg=((.86,.92,.84),.6,'plain'),screenb=((.02,.022,.026),.06,'plain'),alud=((.09,.10,.11),.35,'plain'),led=((1,.98,.94),.4,'plain'),
- cgrey=((.66,.665,.685),.8,'panel'),cgrey2=((.50,.53,.585),.8,'panel'),cgrey3=((.74,.73,.725),.8,'panel'),nwall2=((.42,.445,.49),.8,'plaster'),brown=((.45,.33,.22),.8,'plain'),htile=((.87,.88,.885),.15,'htile'),ytile=((.93,.80,.38),.18,'htile'),hwall=((.69,.715,.755),.75,'plain'),gdoor=((.60,.615,.625),.4,'plain'),gdoor2=((.52,.535,.545),.4,'plain'),linen=((.79,.75,.67),.5,'plain'),orangej=((.95,.48,.05),.25,'plain'),purpj=((.42,.03,.13),.2,'plain'),mgreen=((.07,.30,.13),.45,'plain'),lblue=((.18,.42,.75),.45,'plain'),silv=((.60,.62,.645),.3,'plain'),redl=((.72,.14,.14),.6,'plain'),crt2=((.58,.76,.88),.7,'plain'),coolrb=((.36,.44,.54),.45,'plain'),peach=((.80,.64,.50),.5,'plain'),fblue2=((.04,.16,.45),.3,'plain'),orange2=((.88,.30,.20),.45,'plain'),lime2=((.70,.90,.12),.35,'plain'))
+ cwh=((.785,.785,.795),.82,'plaster'),cwh2=((.55,.58,.645),.82,'plaster'),cmv=((.625,.61,.645),.82,'plaster'),gfl=((.62,.625,.635),.22,'gfloor'),barr=((.66,.29,.27),.5,'plain'),binc=((.80,.70,.54),.6,'plain'),soff=((.47,.47,.50),.85,'plaster'),goldp=((.80,.70,.52),.4,'plain'),mbrick=((.62,.25,.55),.5,'plain'),lbrick=((.66,.80,.27),.5,'plain'),sgreen2=((.46,.62,.17),.45,'plain'),spink2=((.42,.12,.34),.45,'plain'),binb=((.12,.25,.62),.5,'plain'),bing=((.16,.42,.22),.5,'plain'),cgrey=((.655,.65,.68),.8,'panel'),cgrey2=((.55,.58,.645),.8,'panel'),cgrey3=((.755,.755,.77),.8,'panel'),nwall2=((.47,.50,.56),.8,'plaster'),brown=((.45,.33,.22),.8,'plain'),htile=((.87,.88,.885),.15,'htile'),ytile=((.93,.80,.38),.18,'htile'),hwall=((.69,.715,.755),.75,'plain'),gdoor=((.60,.615,.625),.4,'plain'),gdoor2=((.52,.535,.545),.4,'plain'),linen=((.79,.75,.67),.5,'plain'),orangej=((.95,.48,.05),.25,'plain'),purpj=((.42,.03,.13),.2,'plain'),mgreen=((.07,.30,.13),.45,'plain'),lblue=((.18,.42,.75),.45,'plain'),silv=((.60,.62,.645),.3,'plain'),redl=((.72,.14,.14),.6,'plain'),crt2=((.58,.76,.88),.7,'plain'),coolrb=((.36,.44,.54),.45,'plain'),peach=((.80,.64,.50),.5,'plain'),fblue2=((.04,.16,.45),.3,'plain'),orange2=((.88,.30,.20),.45,'plain'),lime2=((.70,.90,.12),.35,'plain'))
 M={}
 def mkmat(n):
     d=MAT[n];rgb,ro,kind=d[:3];m=bpy.data.materials.new('FV_'+n);m.use_nodes=True;nt=m.node_tree;N=nt.nodes;L=nt.links
@@ -71,7 +71,7 @@ def mkmat(n):
     r.color_ramp.elements[0].color=(*[x*(1-amt) for x in c],1);r.color_ramp.elements[1].color=(*[min(1,x*(1+amt*.6)) for x in c],1);L.new(nz.outputs['Fac'],r.inputs[0]);out=r.outputs[0]
     def brick(w,h,mort,col,off=.5):
         b=node('TexBrick');b.offset=off;b.inputs['Scale'].default_value=1;b.inputs['Brick Width'].default_value=w;b.inputs['Row Height'].default_value=h;b.inputs['Mortar Size'].default_value=mort;b.inputs['Mortar Smooth'].default_value=.1;L.new(uv.outputs[0],b.inputs['Vector']);return b.outputs['Fac'],col
-    TX={'plaster':('stucco',1.6,.004),'panel':('stucco',1.6,.004),'bigpanel':('stucco',2.2,.004),'gtile':('granite',1.1,0),'gwall':('granite',.8,0),'speck':('granite',.9,0),'paver':('conc',2.2,.003),'conc':('conc',3,.004),'roof':('conc',3,.004),'asph':('asphalt',1.7,.006),'turf':('turf',.95,.012),'grass':('turf',.95,.012),'court':('court',1.4,.0012),'wood':('wood',1.0,.002),'fabric':('fabric',.8,.001),'siding':('stucco',2.4,.0015),'fin':('stucco',2.4,.0012)}.get(kind);NRM=None
+    TX={'plaster':('stucco',1.6,.004),'panel':('stucco',1.6,.004),'bigpanel':('stucco',2.2,.004),'gfloor':('granite',.85,0),'gtile':('granite',1.1,0),'gwall':('granite',.8,0),'speck':('granite',.9,0),'paver':('conc',2.2,.003),'conc':('conc',3,.004),'roof':('conc',3,.004),'asph':('asphalt',1.7,.006),'turf':('turf',.95,.012),'grass':('turf',.95,.012),'court':('court',1.4,.0012),'wood':('wood',1.0,.002),'fabric':('fabric',.8,.001),'siding':('stucco',2.4,.0015),'fin':('stucco',2.4,.0012)}.get(kind);NRM=None
     if TX:
         def tim(f):
             t=node('TexImage');t.image=bpy.data.images.load(D+'/tex/'+f+'.png',check_existing=True);t.image.colorspace_settings.name='Non-Color';sc=node('VectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=1/TX[1];L.new(uv.outputs[0],sc.inputs[0]);L.new(sc.outputs[0],t.inputs[0]);return t.outputs[0]
@@ -80,9 +80,10 @@ def mkmat(n):
         L.new(cc.outputs[0],mx.inputs[7]);out=mx.outputs[2]
         if TX[2]: bp=node('Bump');bp.inputs['Strength'].default_value=1;bp.inputs['Distance'].default_value=TX[2];L.new(tim(TX[0]+'_h'),bp.inputs['Height']);NRM=bp.outputs[0]
     J=None
-    if kind=='panel': J=brick(4.6,1.52,.022,(1,.97,.88) if n!='wpan' else tuple(min(1,x*1.35) for x in c),.37)
+    if kind=='panel': J=brick(5.2,1.95,.017,(1,.97,.88) if n!='wpan' else tuple(min(1,x*1.35) for x in c),.37)
     if kind=='bigpanel': J=brick(5.0,40,.02,tuple(x*.6 for x in c),0)
     if kind=='gtile': J=brick(1.2,.6,.006,tuple(x*.55 for x in c),0)
+    if kind=='gfloor': J=brick(.6,.4,.005,tuple(x*.6 for x in c),.5)
     if kind=='gwall': J=brick(.62,.42,.008,tuple(x*2.2 for x in c),0)
     if kind=='ctile': J=brick(.30,.20,.004,tuple(x*.72 for x in c),0)
     if kind=='htile': J=brick(.20,.20,.005,tuple(x*.75 for x in c),0)
@@ -98,10 +99,10 @@ def mkmat(n):
     if J:
         mx=node('Mix',data_type='RGBA');L.new(J[0],mx.inputs[0]);L.new(out,mx.inputs[6]);mx.inputs[7].default_value=(*J[1],1);out=mx.outputs[2]
     if kind=='turf':
-        mx=node('Mix',data_type='RGBA');L.new(mth('GREATER_THAN',mth('FRACT',mth('DIVIDE',u,5)),.5),mx.inputs[0]);L.new(out,mx.inputs[6]);mx.inputs[7].default_value=(*[x*.86 for x in c],1);out=mx.outputs[2]
+        mx=node('Mix',data_type='RGBA');L.new(mth('GREATER_THAN',mth('FRACT',mth('DIVIDE',u,3.8)),.5),mx.inputs[0]);L.new(out,mx.inputs[6]);mx.inputs[7].default_value=(*[x*.42 for x in c],1);out=mx.outputs[2]
     if kind=='mosaic':   # موزاييك: حصى رمادي متفرق على أبيض
         def vor(f,sc): q=node('TexVoronoi');q.feature=f;q.voronoi_dimensions='2D';q.inputs['Scale'].default_value=sc;L.new(uv.outputs[0],q.inputs['Vector']);return q
-        a_=vor('F1',11);b_=vor('DISTANCE_TO_EDGE',11);sx_=node('SeparateColor');L.new(a_.outputs['Color'],sx_.inputs[0])
+        a_=vor('F1',7.5);b_=vor('DISTANCE_TO_EDGE',7.5);sx_=node('SeparateColor');L.new(a_.outputs['Color'],sx_.inputs[0])
         mk=mth('MULTIPLY',mth('GREATER_THAN',sx_.outputs[0],.52),mth('GREATER_THAN',b_.outputs[0],.10));mx=node('Mix',data_type='RGBA');L.new(mk,mx.inputs[0]);L.new(out,mx.inputs[6]);cr=node('ValToRGB');cr.color_ramp.elements[0].color=(.13,.13,.14,1);cr.color_ramp.elements[1].color=(.42,.41,.41,1);L.new(sx_.outputs[1],cr.inputs[0]);L.new(cr.outputs[0],mx.inputs[7]);out=mx.outputs[2]
     def mul(a_,b_):
         mx=node('Mix',data_type='RGBA');mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1;L.new(a_,mx.inputs[6]);L.new(b_,mx.inputs[7]);return mx.outputs[2]
@@ -146,18 +147,36 @@ def fbox(g,F,mt,u0,u1,n0,n1,z0,z1,back=False):
     if back: fpoly(g,F,mt,[(u1,n0,z0),(u0,n0,z0),(u0,n0,z1),(u1,n0,z1)])
 def window(g,F,mt,u,z,w,h,st='front',dep=None):
     if st=='hole': return
-    dep=dep or {'cantin':.3,'barwin':.3,'front':.22,'court':.16,'grill':.16,'door':.16,'wood':.12,'cant':.6}[st];a,b,c,d=u-w/2,u+w/2,z,z+h
+    dep=dep or {'cantb':.3,'cantin':.3,'barwin':.3,'front':.22,'court':.16,'grill':.16,'door':.16,'wood':.12,'cant':.6}[st];a,b,c,d=u-w/2,u+w/2,z,z+h
     for q in ([(a,0,c),(b,0,c),(b,-dep,c),(a,-dep,c)],[(a,-dep,d),(b,-dep,d),(b,0,d),(a,0,d)],[(a,0,c),(a,-dep,c),(a,-dep,d),(a,0,d)],[(b,-dep,c),(b,0,c),(b,0,d),(b,-dep,d)]): fpoly(g,F,mt,q)
     n0,n1=-dep,-dep+.06
     if st=='door':   # باب معدني سادة: حلق رفيع، درفة أو درفتان، مقبض، ولمبة فوقه
         for q in((a-.05,a,c,d+.05),(b,b+.05,c,d+.05),(a-.05,b+.05,d,d+.05)): fbox(g,F,'door',q[0],q[1],-.02,.022,q[2],q[3])
-        fquad(g,F,'frame',a,b,c,d,-dep);LV=[(a+.008,u-.004),(u+.004,b-.008)] if w>1.3 else [(a+.008,b-.008)]
+        fquad(g,F,'gdoor2',a,b,c,d,-dep);LV=[(a+.008,u-.004),(u+.004,b-.008)] if w>1.3 else [(a+.008,b-.008)]
         for li,(l0,l1) in enumerate(LV):
             fbox(g,F,'door',l0,l1,-dep,-dep+.05,c+.012,d-.008);nn=-dep+.05;hs=1 if (li==0 and len(LV)==2) else -1;hx=(l1-.075) if hs>0 else (l0+.075)
             fbox(g,F,'metal',hx-.022,hx+.022,nn,nn+.01,c+.93,c+1.15);fbox(g,F,'metal',min(hx,hx-hs*.12),max(hx,hx-hs*.12),nn+.035,nn+.052,c+1.04,c+1.062)
             ex=l0 if hs>0 else l1
             for zz in(.25,1.1,1.95): fbox(g,F,'metal',ex-.012,ex+.012,nn,nn+.014,c+zz-.05,c+zz+.05)
         fbox(g,F,'metal',u-.13,u+.13,0,.10,d+.42,d+.54);fbox(g,F,'lampw',u-.11,u+.11,.01,.09,d+.405,d+.42)
+        return
+    if st=='cantb':
+        for e in((a,a+.07,c,d),(b-.07,b,c,d),(a,b,c,c+.07),(a,b,d-.07,d)): fbox(g,F,'alud',e[0],e[1],-.26,-.16,e[2],e[3],True)
+        nk=3 if w>2 else 1
+        for i_ in range(1,nk): k_=a+(b-a)*i_/nk;fbox(g,F,'alud',k_-.05,k_+.05,-.26,-.16,c,d,True)
+        zt=c+h*.27;fbox(g,F,'alud',a,b,-.26,-.16,zt-.035,zt+.035,True)
+        for i_ in range(nk):
+            k0,k1=a+(b-a)*i_/nk+.05,a+(b-a)*(i_+1)/nk-.05;fquad(g,F,'glassC',k0,k1,zt+.03,d-.07,-.21)
+            if nk>1:
+                um=(k0+k1)/2+.05;fquad(g,F,'board',um-.12,um+.12,zt+.02,zt+.37,-.15)
+                for j_ in range(5): fquad(g,F,'sorange' if j_%2 else 'cap',um-.085,um+.02+.012*j_,zt+.07+j_*.052,zt+.095+j_*.052,-.146)
+        m_=max(3,round(w/.30));p_=(w-.04)/m_
+        for i2 in range(m_):
+            um=a+.02+p_*(i2+.5)
+            for sg in(-1,1):
+                Zz=[0,.05,.13,.80,.88,1];X_=[um+sg*(.016+o*(p_/2-.032)) for o in(1,1,0,0,1,1)]
+                for j_ in range(5): g.cyl('grille',F.p(X_[j_],-.04,c+h*Zz[j_]),F.p(X_[j_+1],-.04,c+h*Zz[j_+1]),.012,n=6,cap=False)
+        for z_ in(c+.015,d-.015): g.cyl('grille',F.p(a,-.04,z_),F.p(b,-.04,z_),.013,n=6)
         return
     if st=='barwin':   # شباك مقصف الابتدائي: إطار غامق وشبك أبيض بدون مظلة
         for e in((a,a+.07,c,d),(b-.07,b,c,d),(a,b,c,c+.07),(a,b,d-.07,d)): fbox(g,F,'alud',e[0],e[1],-.24,-.14,e[2],e[3],True)
@@ -244,7 +263,7 @@ def wall(g,F,mt,u0,u1,z0,z1,wins=(),st='front'):
             if any(abs(cu-w[0])<w[2]/2 and w[1]<cz<w[1]+w[3] for w in W_): continue
             fquad(g,F,mt.f(cu,cz) if isinstance(mt,Paint) else mt,us[i],us[i+1],zs[j],zs[j+1])
     for w in W_: window(g,F,mt.f(w[0],w[1]+w[3]/2) if isinstance(mt,Paint) else mt,*w)
-FL=3.6;SILL=1.35;WH=1.55;CS=1.0;CWH=1.35;H=19.6;HT=23.4;W=106.0;SETB=4.6;DEP=45.0;CY=15.5;XW=15.5;MX0,MX1=45.0,61.0;MY=30.5;NW=43.5;EA=11.6
+FL=3.6;SILL=1.35;WH=1.55;CS=1.0;CWH=1.35;H=19.6;HT=23.4;W=106.0;SETB=4.6;DEP=45.0;CY=15.5;XW=15.5;MX0,MX1=45.0,61.0;MY=30.5;YR=28.0;ZC=3.45;NW=43.5;EA=10.4
 rows=lambda us,ks,w=2.35,h=WH:[(u,SILL+FL*k,w,h) for u in us for k in ks]
 south=lambda x,y:Fr((x,y,0),(1,0,0),(0,-1,0))
 # ================= الواجهة =================
@@ -355,19 +374,19 @@ for x,n in((1,-1),(W-1,1)): wall(g,Fr((x,SETB,0),(0,1,0),(n,0,0)),'white',0,8.2-
 flat(1.0,W-1,SETB,CY,HT)
 YS=30.5;HN=H   # القسم الشمالي من الجناح أوطى بدور
 def lamp(F,u,z): fbox(g,F,'metal',u-.16,u+.16,0,.12,z,z+.2);fbox(g,F,'lampw',u-.13,u+.13,.12,.13,z+.02,z+.17)
-TWO.update(taupe=('cgrey2','cgrey'),beige=('cgrey2','cgrey3'))
-def court_sections(F,secs,zt,skip=(),cant=(),extra=(),bar=None):
+TWO.update(taupe=('cgrey2','cgrey'),beige=('cgrey2','cgrey3'),mauve=('cwh2','cmv'),lightp=('cwh2','cwh'),plimeb=('cwh2','plime'),creamb=('cwh2','creamo'))
+def court_sections(F,secs,zt,skip=(),cant=(),extra=(),bar=None,z=0):
     # secs: (u0,u1,mat,[(u,عرض)],[أبواب (u,عرض)],نوافذ أرضية؟) و extra نوافذ أرضية مفردة
     for u0,u1,mt,cols,doors,gw in secs:
         wins=[(u,CS,w,CWH,'grill') for u,w in extra if u0<u<u1]
         for u,w in cols:
             for k in range(6):
                 if CS+FL*k+CWH>zt-.5 or k==0 and u in skip: continue
-                if k==0 and u in cant: wins.append((u,.98,3.2,1.6,'cantin') if u==12.0 else (u,.98,2.0,1.4,'cant'));continue
+                if k==0 and u in cant: wins.append((u,.98,2.6,1.6,'cantb'));continue
                 if k==0 and bar==u: wins.append((u,.98,1.7,1.6,'barwin'));continue
                 if k==0 and (not gw or any(abs(u-d)<(w+dw)/2+.1 for d,dw in doors)): continue
                 wins.append((u,CS+FL*k,w,CWH,'grill' if k<2 else 'court'))
-        wins+=[(u,.04,w,2.3,'door') for u,w in doors];wall(g,F,mt,u0,u1,0,zt,wins)
+        wins+=[(u,.04,w,2.2,'door') for u,w in doors];wall(g,F,mt,u0,u1,0,zt,wins)
 def SEAT(F,spans,d=.42,mt='mosaic'):   # صبّات ممتدة
     for a,b in spans: fbox(g,F,mt,a,b,0,d,.03,.44);fbox(g,F,'cope',a-.01,b+.01,0,d+.03,.44,.48)
 def wing(mir):
@@ -402,10 +421,15 @@ def wing(mir):
     flat(a,b,8.2,YS,HT);flat(a,b,YS,DEP,HN)
     # وجه الساحة
     G=Fr((X(XW),CY,0),(0,1,0),(sx,0,0))
-    court_sections(G,[(0,1.9,'plime',[(.95,.85)],[],False),(1.9,13.2,'beige',[(4.4,1.75),(10.2,1.9)],[(3.3,1.2),(8.0 if mir else 9.4,1.9)],True),(13.2,15,'creamo',[],[],False)],HT-P_,cant=(),extra=() if mir else ((5.0,.75),))
-    court_sections(G,[(15,15.3,'creamo',[],[],False),(15.3,DEP-CY,'taupe',[(18.9,1.9),(24.9,1.9)] if mir else [(16.6,1.9),(24.0,1.9)],[] if mir else [(22.2,1.3)],bool(mir))],HN-P_,extra=() if mir else ((24.6,.8),))
+    if mir:   # الجدار الشرقي: ساحة الابتدائي
+        court_sections(G,[(0,1.9,'plimeb',[(.95,.85)],[],False),(1.9,13.2,'beige',[(3.9,1.5),(9.0,2.5)],[(2.75,1.0),(11.3,1.9)],False),(13.2,15,'creamb',[],[],False)],HT-P_,extra=((4.6,1.2),))
+        court_sections(G,[(15,15.3,'creamb',[],[],False),(15.3,DEP-CY,'taupe',[(18.6,2.2),(22.9,1.3)],[(22.0,1.0)],True)],HN-P_,skip=(22.9,))
+        fbox(g,G,'cap',13.55,14.65,0,.05,1.05,2.0);fbox(g,G,'grayw',13.6,14.6,.05,.07,1.1,1.95)
+    else:   # الجدار الغربي: ساحة الثانوي
+        court_sections(G,[(0,1.9,'plimeb',[],[],False),(1.9,13.2,'lightp',[(4.6,1.6),(10.2,1.9)],[(3.4,1.75),(9.4,1.75)],False),(13.2,15,'creamb',[],[],False)],HT-P_,extra=((5.35,.9),))
+        court_sections(G,[(15,15.3,'creamb',[],[],False),(15.3,DEP-CY,'lightp',[(16.6,1.9),(24.0,1.9)],[(22.2,1.3)],False)],HN-P_,extra=((24.6,.8),))
     for u in(3.0,8.6,13.0,17.2,22.5,27): lamp(G,u,7.55)
-    if mir: SEAT(G,[(.5,2.6),(4.0,6.95),(9.05,25.15)])
+    if mir: SEAT(G,[(.45,2.1),(3.4,10.2),(12.4,21.3)])
     # درج السطح والخزانات
     q=sorted((X(13.4),X(20.6)));g.box('white',q[0],q[1],9.2,15.2,HT-P_,HT+2.4);g.box('cope',q[0]-.45,q[1]+.45,8.8,15.6,HT+2.4,HT+2.62)
     for u in(15.4,18.6):
@@ -420,33 +444,37 @@ wing(0);wing(1)
 def court(mir):
     X=(lambda x:W-x) if mir else (lambda x:x);sx=-1 if mir else 1
     F=Fr((X(XW),CY,0),(sx,0,0),(0,1,0));L=MX0-XW
-    court_sections(F,[(0,6.4,'taupe',[],[],False),(6.4,22.3,'beige',[(8.3,1.45),(10.75,1.45),(17.75,1.45),(20.7,.8)],[],True),(22.3,L,'taupe',[(28.2,.8)],[(23.45,1.9)],True)],HT-P_,skip=(8.3,20.7),extra=((26.0,1.0),))
-    fbox(g,F,'cap',7.6,9.0,0,.05,.72,1.98);fbox(g,F,'door',7.66,8.94,.05,.075,.78,1.92);fbox(g,F,'cap',8.29,8.31,.075,.08,.8,1.9);fbox(g,F,'metal',8.2,8.24,.075,.10,1.25,1.4);fbox(g,F,'rim',7.8,8.05,.075,.082,1.62,1.8)
-    for u in(.8,2.55,4.3): fbox(g,F,'plime',u,u+.85,0,.05,2.3,HT-P_)
+    ST=[(.75,1.6),(2.55,3.4),(4.35,5.2)];us_=[e for q in ST for e in q]
+    court_sections(F,[(0,6.4,Paint(lambda u,z:'cwh2' if z<2.35 else 'plime' if any(a<u<b for a,b in ST) else 'cmv',us_,(2.35,)),[],[],False),(6.4,22.3,'lightp',[(8.0,1.1),(10.1,1.1),(17.6,1.1),(20.4,.75)],[(8.3,1.9)] if mir else [],False),(22.3,L,'mauve',[(28.2,1.05)],[] if mir else [(23.45,1.9)],True)],HT-P_,extra=((10.35,1.1),(17.75,1.1),(26.0,1.1)))
+    fbox(g,F,'steeld',6.15,6.4,0,.12,3.3,3.55);g.cyl('metal',F.p(7.0,.02,2.9),F.p(7.0,.22,2.9),.02,n=8);g.cyl('steeld',F.p(7.0,.22,2.92),F.p(7.0,.22,2.70),.05,.12,n=16)
     for u in(6.0,9.6,14.2,19.2,21.9,27.0): lamp(F,u,3.75 if u in(14.2,21.9) else 7.4)
-    SEAT(F,[(.5,22.2),(24.7,29.0)])
-    G=Fr((X(MX0),CY,0),(0,1,0),(-sx,0,0));court_sections(G,[(0,MY-CY,'taupe',[(3.4,1.9),(7.7,1.9),(12.0,1.9)],[],True)],HT-P_,cant=() if mir else (12.0,),bar=7.7 if mir else None);SEAT(G,[(.5,14.6)])
+    SEAT(F,[(.5,7.1),(9.5,22.6),(24.7,29.0)] if mir else [(.5,22.2),(24.7,29.0)])
+    G=Fr((X(MX0),CY,0),(0,1,0),(-sx,0,0));court_sections(G,[(0,YR-CY,'taupe',[(3.2,1.35),(7.7,2.35),(12.4,1.3)] if mir else [(2.6,1.35),(6.4,2.35),(10.2,2.6)],[],True)],HT-P_,skip=(3.2,12.4),cant=() if mir else (10.2,),bar=7.7 if mir else None,z=0);wall(g,G,'cgrey',YR-CY,MY-CY,ZC,HT-P_);SEAT(G,[(.5,YR-CY-.15)])
     for u in(1.4,5.6,9.9): lamp(G,u,7.55)
 court(0);court(1)
 # الجناح الأوسط: رواق مفتوح شمالا وفوقه الأدوار
-F=Fr((MX0,MY,0),(1,0,0),(0,1,0));MW=MX1-MX0;ZC=3.95;YB=26.6
-for u0,u1,mt,cols in((0,9.6,'taupe',[3.4,7.2]),(9.6,11.4,'creamo',[]),(11.4,MW,'beige',[13.7])): wall(g,F,mt,u0,u1,ZC,HT-P_,[(u,CS+FL*k,1.7,CWH,'grill' if k<2 else 'court') for u in cols for k in range(1,6)])
-for u in(1.4,5.4,12.2): lamp(F,u,7.55)
-AWN=46.6;KDY=23.9;KWY=21.6;OPN=1   # مواضع شباك الزاوية وباب المطبخ وشباكه
-OX0,OX1,OY=50.6,55.4,28.0;a_,b_=OX0-MX0,OX1-MX0
-wall(g,F,'taupe',0,a_,0,ZC,[(AWN-MX0,.98,2.0,1.6,'cantin')]);wall(g,F,'beige',b_,MW,0,ZC)
-g.poly('wallw',[(OX0,OY,ZC),(OX0,MY,ZC),(OX1,MY,ZC),(OX1,OY,ZC)])
-wall(g,Fr((OX0,OY,0),(1,0,0),(0,1,0)),'beige',0,OX1-OX0,0,ZC,[((OX1-OX0)/2,.04,1.9,2.3,'hole')])
-for x,n in((OX0,1),(OX1,-1)): Q=Fr((x,OY,0),(0,1,0),(n,0,0));wall(g,Q,'beige',0,MY-OY,0,ZC);SEAT(Q,[(.0,MY-OY-.15)])
-SEAT(Fr((OX0,OY,0),(1,0,0),(0,1,0)),[(.5,1.2),(3.6,4.3)]);SEAT(F,[(.3,a_-.1),(b_+.1,MW-.3)])
-for x in(52.0,54.0): g.cyl('lampw',(x,29.3,ZC-.08),(x,29.3,ZC),.15,n=16)
+F=Fr((MX0,MY,0),(1,0,0),(0,1,0));MW=MX1-MX0;YS0,YS1=5.7,8.3
+for u0,u1,mt,cols in((0,YS0,'cgrey',[(2.9,2.1)]),(YS0,YS1,'creamo',[(7.0,1.9)]),(YS1,MW,'cgrey',[(12.6,2.1)])): wall(g,F,mt,u0,u1,ZC,HT-P_,[(u,CS+FL*k,w,CWH,'grill' if k<2 else 'court') for u,w in cols for k in range(1,6)])
+AWN=46.7;KDY=23.9;KWY=21.6;OPN=1;YB_=Fr((MX0,YR,0),(1,0,0),(0,1,0))   # الجدار الراجع
+wall(g,YB_,'taupe',0,MW,0,ZC,[(AWN-MX0,.98,1.2,1.5,'cantb'),(8.0,.04,1.9,2.3,'hole'),(13.0,.98,.85,1.4,'grill')])
+g.poly('soff',[(MX0,YR,ZC),(MX0,MY,ZC),(MX1,MY,ZC),(MX1,YR,ZC)]);g.poly('creamo',[(MX0+YS0,MY-.7,ZC-.004),(MX0+YS0,MY,ZC-.004),(MX0+YS1,MY,ZC-.004),(MX0+YS1,MY-.7,ZC-.004)])
+FC=Paint(lambda u,z:'cwh2' if z<2.35 else 'cmv',(),(2.35,))
+for x in(51.3,54.4):   # عمودان عند الباب
+    wall(g,Fr((x,YR+1.15,0),(1,0,0),(0,1,0)),FC,0,.32,0,ZC)
+    for X_,n_ in((x,-1),(x+.32,1)): wall(g,Fr((X_,YR,0),(0,1,0),(n_,0,0)),FC,0,1.15,0,ZC)
+PX0,PX1,PY1=59.35,MX1,YR+1.05   # كتلة الركن الشرقي وعليها الخزانة
+wall(g,Fr((PX0,PY1,0),(1,0,0),(0,1,0)),FC,0,PX1-PX0,0,ZC);wall(g,Fr((PX0,YR,0),(0,1,0),(-1,0,0)),FC,0,PY1-YR,0,ZC);wall(g,Fr((PX1,YR,0),(0,1,0),(1,0,0)),FC,0,PY1-YR,0,ZC)
+P1_=Fr((PX0,PY1,0),(1,0,0),(0,1,0));fbox(g,P1_,'cap',.38,1.32,0,.03,1.12,1.98);fbox(g,P1_,'goldp',.42,1.02,.03,.05,1.16,1.94);fbox(g,P1_,'goldp',1.03,1.28,.03,.05,1.16,1.94)
+fbox(g,P1_,'binc',1.0,1.5,0,.03,2.62,3.1);[fbox(g,P1_,'binc',*e,.03,.34,2.62,3.1) for e in((1.0,1.03),(1.47,1.5))];fbox(g,P1_,'binc',1.0,1.5,.03,.34,2.62,2.65);fbox(g,P1_,'cwhite',.25,.8,.02,.3,2.78,3.05)
+SEAT(YB_,[(.3,6.15),(9.9,14.25)]);fbox(g,YB_,'board',12.0,12.7,0,.03,2.72,2.96);fbox(g,YB_,'cap',12.04,12.66,.03,.034,2.75,2.93)
+lamp(F,.5,ZC+.28);lamp(F,YS0-.25,ZC+.28);lamp(F,YS1+.25,ZC+.28);lamp(F,MW-.5,ZC+.28)
 flat(MX0,MX1,CY,MY,HT)
 # السور الشمالي المتدرّج
 st=[(XW,46,8.7)];x=46;h=8.7
 while x<W-XW-.1: x1=min(x+5.0,W-XW);h-=.51;st.append((x,x1,h));x=x1
 for x0,x1,h in st: g.box('nwall',x0,x1,NW,NW+.3,0,h);fbox(g,Fr((x0,NW,0),(1,0,0),(0,-1,0)),'nwall2',0,x1-x0,0,.012,0,2.45)
 FB9=Fr((0,NW,0),(1,0,0),(0,-1,0));fbox(g,FB9,'board',66.5,73.5,.012,.06,2.75,3.85);fbox(g,FB9,'spurple',66.5,73.5,.06,.066,2.75,2.82);fbox(g,FB9,'steelc',66.45,73.55,.0,.05,2.70,2.75)
-g.box('taupe',87,90.5,40.7,43.5,0,2.7);g.box('tilered',86.8,90.5,40.5,43.5,2.7,2.86)   # غرفة منخفضة
+g.box('cwh2',87,90.5,40.7,43.5,0,2.62);g.box('steeld',86.85,90.5,40.55,43.5,2.62,2.76)   # غرفة منخفضة
 # مدخل الدرج في الزاوية الشمالية الغربية
 RH=4.85;PX=18.95;PY=36.4;SX=XW+1.65;NS=28;TR=.3;Y0=26.3;RS=RH/NS;YL=Y0+14*TR;YU=YL+1.2;YT2=YU+14*TR
 g.box('conc',XW,PX,YT2,NW,RH-.3,RH,'granite');g.box('greige',PX-.2,PX,PY,NW,RH-.36,RH+1.25);g.box('greige',SX+.1,PX-.2,PY,PY+.2,RH-.36,RH+1.25);g.box('cope',PX-.24,PX+.04,PY-.04,NW,RH+1.25,RH+1.31);g.box('cope',SX+.06,PX-.24,PY-.04,PY+.24,RH+1.25,RH+1.31);g.box('greige',PX-.42,PX,PY,PY+.42,0,RH-.36)
@@ -479,7 +507,8 @@ def gate(F,u,z,w=2.1,h=2.4):   # باب حديدي رصاصي
         for k in(.3,1.15,2.0): fbox(g,F,'metal',ex-.02,ex+.02,.05,.08,z+k-.07,z+k+.07)
 gate(Fr((XW,NW,0),(1,0,0),(0,-1,0)),1.75,RH);gate(Fr((XW,NW+.3,0),(1,0,0),(0,1,0)),1.75,RH)
 # صبات السور الشمالي
-g.box('mosaic',36.0,86.7,NW-.38,NW,.03,.44);g.box('cope',35.99,86.7,NW-.41,NW,.44,.48)
+g.box('mosaic',19.0,86.7,NW-.38,NW,.03,.44);g.box('cope',18.99,86.7,NW-.41,NW,.44,.48)
+for i in range(12): x_=37.4+i*1.95;g.box('spink2',x_,x_+.42,NW-.392,NW-.38,.05,.42);g.box('sgreen',x_,x_+.12,NW-.396,NW-.392,.05,.13);g.box('board',x_+.10,x_+.32,NW-.396,NW-.392,.22,.27)
 g.obj('Building','School')
 TWO.clear()
 # ================= المقصفان والصالة والممر من الداخل (مرتبة) =================
@@ -601,10 +630,10 @@ def leafo(L,h,c='alud'):   # درفة شباك مفتوحة
     for e in((0,L,0,.05),(0,L,h-.05,h),(0,.05,0,h),(L-.05,L,0,h)): bx(c,e[0],e[1],-.02,.02,e[2],e[3])
     q.poly('glassD',[(.05,.005,.05),(L-.05,.005,.05),(L-.05,.005,h-.05),(.05,.005,h-.05)][::-1]);q.poly('glassD',[(.05,-.005,.05),(L-.05,-.005,.05),(L-.05,-.005,h-.05),(.05,-.005,h-.05)])
 # ---------- مقصف الثانوي والمتوسط (الزاوية): كاونتر بيج وشبابيك سوداء
-AX0,AX1,AY0,AY1=45.3,50.3,24.0,30.2;floor(AX0,AX1,AY0,AY1)
-Wl(AX0,AY0,AX0,AY1,'ctile',[(27.5-AY0,.98,3.2,1.6,'hole')]);Wl(AX0,AY1,AX1,AY1,'ctile',[(AWN-AX0,.98,2.0,1.6,'hole')]);Wl(AX1,AY1,AX1,AY0,'ctile');Wl(AX1,AY0,AX0,AY0,'ctile')
-for x,y in((46.6,28.6),(49.0,28.6),(46.6,25.6),(49.0,25.6)): led(x,y)
-vent(47.8,27.8);vent(47.8,25.0)
+AX0,AX1,AY0,AY1=45.3,50.3,21.5,27.7;floor(AX0,AX1,AY0,AY1)
+Wl(AX0,AY0,AX0,AY1,'ctile',[(25.7-AY0,.98,2.6,1.6,'hole')]);Wl(AX0,AY1,AX1,AY1,'ctile',[(AWN-AX0,.98,1.2,1.5,'hole')]);Wl(AX1,AY1,AX1,AY0,'ctile');Wl(AX1,AY0,AX0,AY0,'ctile')
+for x,y in((46.6,26.1),(49.0,26.1),(46.6,23.1),(49.0,23.1)): led(x,y)
+vent(47.8,25.3);vent(47.8,22.5)
 def acount():
     L=4.2;bx('mbeige',-.03,L+.03,0,.65,.90,.945)
     for x in(0,L/2-.02,L-.04): bx('cbeige',x,x+.04,0,.62,.045,.90)
@@ -614,14 +643,14 @@ def acount():
     for x in(.4,1.0,1.6): bx('bask',x-.2,x+.2,.12,.52,.55,.70);[bx(Rc.choice(SN),x-.16+.08*j,x-.10+.08*j,.16,.48,.58,.76) for j in range(4)]
     for x in(2.5,3.1): bx('crt',x-.22,x+.22,.10,.52,.19,.43);bx('redl',x-.1,x+.1,.52,.523,.26,.36)
     q.cyl('cbeige',(3.7,.32,.55),(3.7,.32,.62),.10,.17,n=20)
-AT(AX0,29.55,-90,acount);AT(46.0,25.72,0,lambda:bin2('coolr2','coolr',.42,.40,.60))
+AT(AX0,27.05,-90,acount);AT(46.0,23.22,0,lambda:bin2('coolr2','coolr',.42,.40,.60))
 def rack():   # رف حديد أسود قدام الشباك الشمالي
     for x in(0,1.86):
         for y in(0,.36): bx('fblk',x,x+.04,y,y+.04,.045,.96)
     for z in(.28,.60,.92): bx('fblk',0,1.9,0,.40,z,z+.035);bx('board',.04,1.86,.03,.37,z+.035,z+.04)
     snacks(1.9,.96,2,False,.07);[q.cyl('sn2',(.5+.24*i,.2,.64),(.5+.24*i,.2,.74),.06,n=14) for i in range(4)];bx('board',1.2,1.7,.40,.404,.66,.86)
 AT(47.55,AY1-.03,180,rack)
-AT(45.62,AY1,-112,lambda:lift(1.0,leafo,.6,1.5));AT(47.58,AY1,-22,lambda:lift(1.0,leafo,.6,1.5))
+AT(46.12,AY1,-112,lambda:lift(1.0,leafo,.55,1.4))
 def atable():
     wtable(1.75,.62);lift(.76,microw,'board',False);coolbox(.60,.1,.76,.52,.42,.40);coolbox(1.17,.1,.76,.52,.42,.40)
 AT(AX1-.03,AY1-.03,180,atable)
@@ -629,10 +658,10 @@ def mango():   # عصير على صناديق زرقاء
     for i in range(3): bx('lblue' if i<2 else 'mgreen',i*.36,i*.36+.34,.02,.42,.045,.30)
     for i in range(3):
         for z in range(4-(i>1)): bx('mgreen',i*.36+.01,i*.36+.33,.04,.40,.305+z*.17,.47+z*.17);bx('sn2',i*.36+.06,i*.36+.22,.40,.403,.33+z*.17,.44+z*.17)
-AT(AX1,28.4,90,mango);AT(AX1,27.95,90,lambda:cartons(1,5,.42,.32,pal=False))
-AT(AX1,27.35,90,sink);AT(AX1,26.88,90,lambda:wcab(.95,2,'linen'))
+AT(AX1,25.9,90,mango);AT(AX1,25.45,90,lambda:cartons(1,5,.42,.32,pal=False))
+AT(AX1,24.85,90,sink);AT(AX1,24.38,90,lambda:wcab(.95,2,'linen'))
 def btable(): bx('peach',0,1.0,0,.48,.72,.755);[q.cyl('cbeige',(x,.24,.05),(x,.24,.72),.025,n=8) for x in(.12,.88)];[bx('cbeige',x-.03,x+.03,.02,.46,.045,.08) for x in(.12,.88)];jug(.25,.24,.755);bx('crt2',.5,.86,.08,.40,.755,.95)
-AT(AX1,25.7,90,btable);AT(AX1,25.55,90,lambda:wcab(1.25,3,'cwhite',glass=(1,)));AT(AX1,24.75,90,lambda:cartons(2,3,.42,.32,pal=False))
+AT(AX1,23.2,90,btable);AT(AX1,23.05,90,lambda:wcab(1.25,3,'cwhite',glass=(1,)));AT(AX1,22.25,90,lambda:cartons(2,3,.42,.32,pal=False))
 AT(48.92,AY0+.02,0,fridge,1.25,.68,2.02,'fblk','board',2,black2)
 def acab(): cabs(1.55,4,'mbeige','cbeige','cwhite');lift(.925,lambda:AT(.12,.05,0,microw));kettle(.95,.28,.925,'fblk');kettle(1.22,.28,.925,'kred');[q.cyl('board',(1.45,.18,.925+.022*k),(1.45,.18,.965+.022*k),.032,.041,n=14) for k in range(10)]
 AT(47.28,AY0,0,acab);AT(46.52,AY0+.02,0,fridge,.68,.62,1.98,'cwhite','fsky',1,nestle)
@@ -640,9 +669,9 @@ def grey_door(w,h=2.1):   # باب حديد رصاصي ساكن
     for e in((-.06,0,0,h+.06),(w,w+.06,0,h+.06),(-.06,w+.06,h,h+.06)): bx('gdoor2',e[0],e[1],0,.05,.045+e[2],.045+e[3])
     bx('gdoor',0,w,0,.03,.05,h+.04);bx('metal',w-.12,w-.05,.03,.04,.98,1.18);q.cyl('metal',(w-.085,.04,1.09),(w-.085,.075,1.09),.01,n=8);q.cyl('metal',(w-.085,.075,1.09),(w-.21,.075,1.09),.01,n=8)
 AT(45.42,AY0,0,grey_door,.92)
-AT(47.4,26.9,0,trolley);AT(47.4,26.9,0,lambda:(bx('kred',.04,.36,.05,.39,.93,1.06),bx('bask',.38,.69,.05,.39,.93,1.06)));AT(48.75,28.4,200,chair,'pinkc')
+AT(47.4,24.4,0,trolley);AT(47.4,24.4,0,lambda:(bx('kred',.04,.36,.05,.39,.93,1.06),bx('bask',.38,.69,.05,.39,.93,1.06)));AT(48.75,25.9,200,chair,'pinkc')
 def zapper(): bx('metal',-.32,.32,-.06,.06,2.55,2.83);[bx('screenb',-.29,.29,s*.062-.002,s*.062+.002,2.58,2.80) for s in(-1,1)];[q.cyl('fsky',(-.27,s*.068,2.62+.05*k),(.27,s*.068,2.62+.05*k),.008,n=6) for s in(-1,1) for k in range(4)];[q.cyl('metal',(x,0,2.83),(x,0,2.95),.006,n=5) for x in(-.25,.25)]
-AT(48.2,26.6,0,zapper)
+AT(48.2,24.1,0,zapper)
 # ---------- صالة الابتدائي (الممر اللي بجنب مقصف المتوسط)
 DAD=Paint(lambda u,z:'htile' if z<1.0 else 'ytile' if z<1.2 else 'hwall',(),(1.0,1.2));HN_=27.7;HS=19.9
 for f in((50.9,55.1,22.3,HN_),(52.7,55.1,HS,22.3),(50.9,52.1,20.2,22.3)): floor(*f)
@@ -751,7 +780,7 @@ for x0,x1,y,z in((21,44,13.65,RZ),(62,85,13.65,RZ),(7,18,2.2,H),(88,100,2.2,H)):
 for x,y in((30,8),(74,9),(52,22)): r.cyl('metal',(x,y,RZ),(x,y,HT+.5),.04,n=8);r.cyl('cope',(x,y-.05,HT+.5),(x,y-.35,HT+.65),.12,.6,n=24,cap=False);r.cyl('acgrill',(x,y-.35,HT+.65),(x,y-.06,HT+.51),.59,.12,n=24,cap=False)
 r.obj('RoofServices','Roof')
 # ================= الخيام: أعمدة عند الزوايا وإطار متقاطع =================
-t=Geo();XS=[15.5,30.2,45,61,75.8,90.5];YSB=[15.5,30.0,43.4];PK=17.4;NA,NR=72,14;BAYS=[]
+t=Geo();XS=[15.5,30.2,45,61,75.8,90.5];YSB=[15.5,30.0,43.4];PK=15.9;NA,NR=72,14;BAYS=[]
 def tent(x0,x1,y0,y1):
     cx,cy=(x0+x1)/2,(y0+y1)/2;hx,hy=(x1-x0)/2-.28,(y1-y0)/2-.28;BAYS.append((cx,cy));vs=[]
     for j in range(NR+1):
@@ -764,21 +793,21 @@ def tent(x0,x1,y0,y1):
     E_=vs[NR*NA:]
     for i in range(NA): t.cyl('steelc',E_[i],E_[(i+1)%NA],.028,n=5,cap=False)
     t.cyl('steelc',(cx,cy,PK-.15),(cx,cy,PK+.1),1.0,n=32);t.cyl('tcap',(cx,cy,PK+.1),(cx,cy,PK+.85),1.0,.72,n=32);t.cyl('tcap',(cx,cy,PK+.85),(cx,cy,PK+1.05),.85,.1,n=32)
-    U=V((cx,cy,12.75));Lw=V((cx,cy,11.95));t.cyl('steelc',Lw,(cx,cy,PK),.07,n=10);t.cyl('steelc',U-V((0,0,.12)),U+V((0,0,.12)),.14,n=14)
+    U=V((cx,cy,11.55));Lw=V((cx,cy,10.75));t.cyl('steelc',Lw,(cx,cy,PK),.07,n=10);t.cyl('steelc',U-V((0,0,.12)),U+V((0,0,.12)),.14,n=14)
     for sx in(-1,1):
         for sy in(-1,1): C=V((cx+sx*(x1-x0)/2,cy+sy*(y1-y0)/2,EA));C=C+(U-C).normalized()*.25;t.cyl('steelc',C,U,.075,n=10);t.cyl('steelc',Lw,C.lerp(U,.5),.045,n=8);a_=math.atan2(sy,sx);t.cyl('steelc',U.lerp(C,.3),(cx+.95*math.cos(a_),cy+.95*math.sin(a_),PK-.1),.035,n=8)
 for i in range(5): tent(XS[i],XS[i+1],30,43.4)
 for i in(0,1,3,4): tent(XS[i],XS[i+1],15.5,30)
-def beam(a,b): t.cyl('steelc',(*a,EA-.05),(*b,EA-.05),.105,n=12)
+def beam(a,b): t.cyl('steelc',(*a,EA-.05),(*b,EA-.05),.12,n=12)
 for i in range(5): beam((XS[i],43.1),(XS[i+1],43.1));beam((XS[i],30),(XS[i+1],30)) if i!=2 else None
 for x in XS[1:5]: beam((x,30.4),(x,43.1))
 for x in(30.2,75.8): beam((x,15.6),(x,30))
 CL=[(30.2,30),(75.8,30),(30.2,42.9),(45,42.9),(61,42.9),(75.8,42.9)]
-for x,y in CL: t.cyl('steelc',(x,y,0),(x,y,EA+.1),.165,n=20);t.cyl('steelc',(x,y,.0),(x,y,.06),.33,n=20);t.cyl('pad',(x,y,.06),(x,y,2.0),.2,n=20);t.cyl('steelc',(x,y,EA-.2),(x,y,EA+.2),.24,n=20)
+for x,y in CL: t.cyl('steelc',(x,y,0),(x,y,EA+.1),.165,n=20);t.cyl('steelc',(x,y,.0),(x,y,.06),.33,n=20);(t.cyl('blk',(x,y,.06),(x,y,2.0),.2,n=20) if (x,y)==(75.8,30) else None);t.cyl('steelc',(x,y,EA-.2),(x,y,EA+.2),.24,n=20)
 for x,y in((15.6,30),(90.4,30),(15.6,43),(90.4,43),(30.2,15.6),(75.8,15.6),(45,30),(61,30),(15.6,15.6),(90.4,15.6)): t.box('steelc',x-.16,x+.16,y-.16,y+.16,EA-.3,EA+.25)
 t.obj('Tents','Courtyards')
 # ================= أرضيات الساحات والملاعب =================
-c=Geo();c.box('granite',XW,W-XW,CY,NW,-.12,.03)
+c=Geo();c.box('gfl',XW,W-XW,CY,NW,-.12,.03)
 def rect(mt,x0,x1,y0,y1,z,t=.07):
     for q in((x0,x1,y0,y0+t),(x0,x1,y1-t,y1),(x0,x0+t,y0+t,y1-t),(x1-t,x1,y0+t,y1-t)): c.poly(mt,[(q[0],q[2],z),(q[1],q[2],z),(q[1],q[3],z),(q[0],q[3],z)])
 def seg(mt,x0,x1,y0,y1,z): c.poly(mt,[(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)])
@@ -792,7 +821,7 @@ def arc(mt,x,y,r,z,a0=0,a1=360,t=.07,dash=0,clip=None):
 Z1=.05;Z2=.062
 def slab(mt,x0,x1,y0,y1,z=Z1): c.box(mt,x0,x1,y0,y1,0,z)
 # ملعب العشب
-slab('turf',17.7,44.2,16.3,28.7);gx0,gx1,gy0,gy1=19.1,41.6,18.3,28.0;cy_=(gy0+gy1)/2;rect('lw',gx0,gx1,gy0,gy1,Z2,.1);seg('lw',30.3,30.4,gy0,gy1,Z2);arc('lw',30.35,cy_,1.9,Z2,t=.1)
+c.box('curb',17.52,44.38,16.12,28.88,0,.045);slab('turf',17.7,44.2,16.3,28.7);gx0,gx1,gy0,gy1=19.1,41.6,18.3,28.0;cy_=(gy0+gy1)/2;rect('lw',gx0,gx1,gy0,gy1,Z2,.1);seg('lw',30.3,30.4,gy0,gy1,Z2);arc('lw',30.35,cy_,1.9,Z2,t=.1)
 for x,s in((gx0,1),(gx1,-1)):
     a_,b_=sorted((x,x+s*3.6));rect('lw',a_,b_,cy_-3.6,cy_+3.6,Z2,.1);arc('lw',x+s*2.6,cy_,1.9,Z2,-58 if s>0 else 122,58 if s>0 else 238,.1,clip=None);arc('lw',x+s*2.4,cy_,.12,Z2,t=.12)
     for y,q in((gy0,(0,90) if s>0 else (90,180)),(gy1,(270,360) if s>0 else (180,270))): arc('lw',x,y,.9,Z2,*q,t=.1)
@@ -800,7 +829,7 @@ for x,s in((gx0,1),(gx1,-1)):
 slab('red',17.7,88.9,31.0,42.6);slab('red',60.9,88.9,17.4,31.0)
 G2=.064;L2=.076
 def green(x0,x1,y0,y1): c.box('green',x0,x1,y0,y1,.04,G2);rect('lw',x0,x1,y0,y1,L2)
-green(19.0,33.4,32.4,41.4);seg('lw',26.17,26.24,32.4,41.4,L2);rect('ly',20.2,32.2,33.6,40.2,L2,.06);seg('ly',22.6,22.67,33.6,40.2,L2);seg('ly',29.8,29.87,33.6,40.2,L2)
+green(19.0,33.4,32.4,41.4);rect('ly',19.6,32.8,33.3,40.5,L2,.06);[seg('lw',x,x+.07,32.4,41.4,L2) for x in(24.1,28.23)];[seg('ly',x,x+.06,33.3,40.5,L2) for x in(21.6,30.8)];[seg('ly',a_,b_,36.87,36.93,L2) for a_,b_ in((19.6,24.1),(28.3,32.8))]
 def bball(x0,x1,y0,y1):
     green(x0,x1,y0,y1);cy=(y0+y1)/2;cx=(x0+x1)/2;q=(x0+.1,x1-.1,y0+.1,y1-.1);seg('lw',cx-.035,cx+.035,y0,y1,L2);arc('ly',cx,cy,1.8,L2)
     for x,s in((x0,1),(x1,-1)):
@@ -811,8 +840,22 @@ def fball(x0,x1,y0,y1):   # ملعب قدم: خطوط بيضاء والمرمى 
         k0,k1=sorted((x,x+s_*3.4));rect('lw',k0,k1,cy-3.3,cy+3.3,L2,.08);arc('lw',x+s_*2.4,cy,1.75,L2,-55 if s_>0 else 125,55 if s_>0 else 235,.08);arc('lw',x+s_*2.3,cy,.11,L2,t=.11)
         for y,d in((p,(0,90) if s_>0 else (90,180)),(q,(270,360) if s_>0 else (180,270))): arc('lw',x,y,.8,L2,*d,t=.08)
     return a,b,cy
-FA=fball(36.4,58.2,31.9,42.0);bball(62.2,87.6,31.9,42.0);FB=fball(62.2,87.6,18.0,28.4)
-seg('ly',61.6,88.6,30.14,30.26,L2);seg('ly',34.86,34.94,31.2,42.4,L2);seg('ly',60.2,60.28,17.6,42.4,L2) if False else None
+def bbw(x0,x1,y0,y1):   # ملعب المتوسط: سلة بخطوط بيضاء ومرميان
+    green(x0,x1,y0,y1);cy=(y0+y1)/2;cx=(x0+x1)/2;q=(x0+.05,x1-.05,y0+.05,y1-.05);seg('lw',cx-.04,cx+.04,y0,y1,L2);arc('lw',cx,cy,1.8,L2)
+    for x,s in((x0,1),(x1,-1)):
+        a_,b_=sorted((x,x+s*5.8));rect('lw',a_,b_,cy-2.45,cy+2.45,L2);h_=(-90,90) if s>0 else (90,270);arc('lw',x+s*5.8,cy,1.8,L2,*h_);arc('lw',x+s*1.5,cy,4.75,L2,*h_,clip=q);[seg('lw',*sorted((x,x+s*1.5)),y_,y_+.07,L2) for y_ in(cy-4.75,cy+4.68)];arc('lw',x+s*1.4,cy,1.25,L2,*h_)
+        for k in(1.9,2.8,3.9): seg('lw',*sorted((x+s*k,x+s*(k+.07))),cy-2.62,cy-2.45,L2);seg('lw',*sorted((x+s*k,x+s*(k+.07))),cy+2.45,cy+2.62,L2)
+    return x0,x1,cy
+def hball(x0,x1,y0,y1):   # ملعب الابتدائي: قوس متصل وقوس منقط
+    green(x0,x1,y0,y1);cy=(y0+y1)/2;cx=(x0+x1)/2;q=(x0+.05,x1-.05,y0+.05,y1-.05);seg('lw',cx-.04,cx+.04,y0,y1,L2)
+    for x,s in((x0,1),(x1,-1)):
+        for R_,d_ in((4.3,0),(6.6,1)):
+            seg('lw',*sorted((x+s*(R_-.07),x+s*R_)),cy-1,cy+1,L2) if not d_ else [seg('lw',*sorted((x+s*(R_-.07),x+s*R_)),cy-1+.66*k,cy-.65+.66*k,L2) for k in range(3)]
+            for yy,aa in((cy+1,(0,90) if s>0 else (90,180)),(cy-1,(270,360) if s>0 else (180,270))): arc('lw',x,yy,R_,L2,*aa,dash=d_,clip=q)
+        seg('lw',*sorted((x+s*5.0,x+s*5.07)),cy-.4,cy+.4,L2)
+    return x0,x1,cy
+FA=bbw(36.4,59.0,31.9,42.0);bball(62.2,87.6,31.9,42.0);FB=hball(62.2,87.6,18.0,28.4)
+seg('ly',61.6,88.6,30.05,30.33,L2);seg('ly',34.86,34.94,31.2,42.4,L2)
 def ribbon(mt,a,b,w=.012,up=V((0,0,1))):
     a,b=V(a),V(b);d=(b-a).normalized();s=d.cross(up);s=(s if s.length>.1 else V((1,0,0))).normalized()*w;c.poly(mt,[a-s,b-s,b+s,a+s]);c.poly(mt,[a+s,b+s,b-s,a-s])
 def netgrid(mt,A,B,C_,D_,nu,nv,w=.007):   # شبكة خيوط على رباعي
@@ -828,7 +871,7 @@ def goal(x,y,s,net='net'):   # s: اتجاه المرمى نحو الملعب
         netgrid(net,(x,y+sy,.07),(x-s*1.15,y+sy,.07),(x-s*.75,y+sy,2.1),(x,y+sy,2.1),7,12)
     for k in range(15): c.box('blk' if k%2 else 'lw',x-.04,x+.04,y-1.5+k*.2,y-1.3+k*.2,2.09,2.17)
     netgrid(net,(x-s*1.15,y-1.5,.07),(x-s*1.15,y+1.5,.07),(x-s*.75,y+1.5,2.1),(x-s*.75,y-1.5,2.1),18,12);netgrid(net,(x-s*.75,y-1.5,2.1),(x-s*.75,y+1.5,2.1),(x,y+1.5,2.1),(x,y-1.5,2.1),18,5)
-goal(gx0,cy_,1);goal(gx1,cy_,-1);[goal(q[0],q[2],1,'netw') or goal(q[1],q[2],-1,'netw') for q in(FA,FB)]
+goal(gx0,cy_,1,'netw');goal(gx1,cy_,-1,'netw');[goal(q[0],q[2],1,'netw') or goal(q[1],q[2],-1,'netw') for q in(FA,FB)]
 def hoop(x,y,s,solid):
     B0=x-s*1.9   # قاعدة خلف الخط، والسلة نحو الملعب
     c.box('blk',min(B0-s*.5,B0+s*.9),max(B0-s*.5,B0+s*.9),y-.5,y+.5,.08,.34)
@@ -852,20 +895,37 @@ hoop(62.2,36.95,1,0);hoop(87.6,36.95,-1,1)
 for y in(32.0,41.8): c.cyl('yel',(26.2,y,0),(26.2,y,2.55),.055,n=14)
 netgrid('blk',(26.2,32.05,1.45),(26.2,41.75,1.45),(26.2,41.75,2.4),(26.2,32.05,2.4),66,7,.004)
 for z in(1.45,2.4): c.box('netw',26.19,26.21,32.05,41.75,z-.035,z+.035)
-def bench(x,y,L,ax):   # مقعد مزدوج: طاولة ومقعد خشبي على هيكل أسود
-    def bx(mt,l0,l1,d0,d1,z0,z1): c.box(mt,x+l0,x+l1,y+d0,y+d1,z0,z1) if ax=='x' else c.box(mt,x+d0,x+d1,y+l0,y+l1,z0,z1)
-    for d0,z in((-.38,.44),(-.22,.44),(.14,.74),(.30,.74)): bx('wood',0,L,d0,d0+.14,z,z+.035)
-    for l in(.25,L-.29): 
-        for d,zt in((-.30,.44),(-.12,.44),(.2,.74),(.38,.74)): bx('blk',l,l+.04,d-.02,d+.02,.03,zt)
-        bx('blk',l,l+.04,-.38,.44,.40,.44);bx('blk',l,l+.04,-.3,.4,.05,.08)
-for x in(18.6,21.6,24.6,27.2,31.4,34.4,37.4,40.4): bench(x,29.75,2.5,'x')
-for x in(20.0,23.2,26.4,31.2): bench(x,42.42,2.6,'x')
+def bench(x,y,L,f=1):   # f: جهة الطاولة العالية
+    def bx(mt,l0,l1,d0,d1,z0,z1): c.box(mt,x+l0,x+l1,y+min(f*d0,f*d1),y+max(f*d0,f*d1),z0,z1)
+    for i in range(5): bx('wood',0,L,-.62+i*.145,-.62+i*.145+.13,.42,.455)
+    for i in range(2): bx('wood',0,L,.26+i*.165,.26+i*.165+.15,.76,.795)
+    for l in(.22,L/2-.03,L-.28):
+        bx('blk',l,l+.06,-.60,.56,.03,.08);bx('blk',l,l+.06,-.60,-.54,.08,.42);bx('blk',l,l+.06,.02,.08,.08,.42);bx('blk',l,l+.06,-.60,.08,.37,.42);bx('blk',l,l+.06,.50,.56,.08,.42)
+        c.mesh('blk',[(x+l,y+f*.50,.40),(x+l+.06,y+f*.50,.40),(x+l+.06,y+f*.56,.40),(x+l,y+f*.56,.40),(x+l,y+f*.36,.76),(x+l+.06,y+f*.36,.76),(x+l+.06,y+f*.42,.76),(x+l,y+f*.42,.76)],[q if f>0 else q[::-1] for q in((0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))])
+    for d in(-.57,.05): bx('blk',.22,L-.22,d-.025,d+.025,.03,.075)
+BN=[(20.9,29.85,2.5,1),(23.6,29.85,2.4,1),(33.2,29.85,2.5,1),(37.2,29.85,2.5,1)]+[(19.5+2.75*i,42.45,2.5,-1) for i in range(5)]
+for q in BN: bench(*q)
+def bins(x,y,mt,h=.62,holes=False):
+    c.cyl(mt,(x,y,.04),(x,y,h),.17,.225,n=22,cap=False);c.cyl('blk',(x,y,h-.03),(x,y,h-.025),.215,n=22);c.cyl(mt,(x,y,h),(x,y,h+.03),.24,n=22,cap=False);c.cyl('blk',(x,y,.04),(x,y,.05),.17,n=22)
+    if holes:
+        for j in range(4):
+            for i in range(14): a_=2*math.pi*(i+.5*(j%2))/14;rr=.178+.05*(j*.13+.1)/h;z_=.13+j*.125;p0=V((x+math.cos(a_)*rr,y+math.sin(a_)*rr,z_));c.cyl('cbeige',p0,p0+V((math.cos(a_),math.sin(a_),0))*.004,.028,n=8)
+for q in((44.1,30.9,'fblk',.62,True),(43.3,31.15,'fblk',.62,True),(60.9,31.2,'binc',.62),(76.45,30.45,'binc',.62),(89.2,28.7,'binc',.62),(89.0,16.9,'binc',.62),(80.6,16.6,'fblk',.7),(44.0,16.9,'binc',.55)): bins(*q)
+def recy(x,y,mt):   # حاوية تدوير
+    vs=[(x+a*w_,y+b*w_,z) for z,w_ in((.06,.22),(.78,.29)) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))];c.mesh('kdark',vs,[(3,2,1,0),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7)]);c.box('fblk',x-.31,x+.31,y-.31,y+.31,.78,.90)
+    for sy in(-1,1): c.mesh(mt,[(x-.17,y+sy*.262,.30),(x+.17,y+sy*.262,.30),(x+.17,y+sy*.290,.66),(x-.17,y+sy*.290,.66)],[(0,1,2,3) if sy<0 else (3,2,1,0)]);c.mesh('board',[(x-.07,y+sy*.279,.42),(x+.07,y+sy*.279,.42),(x,y+sy*.291,.56)],[(0,1,2) if sy<0 else (2,1,0)])
+recy(29.1,30.0,'binb');recy(29.1,29.3,'bing')
 def ball(mt,x,y,r_):
     n=14;c.mesh(mt,[(x+r_*math.sin(math.pi*j/8)*math.cos(2*math.pi*i/n),y+r_*math.sin(math.pi*j/8)*math.sin(2*math.pi*i/n),L2+r_-r_*math.cos(math.pi*j/8)) for j in range(9) for i in range(n)],[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(8) for i in range(n)],True)
 for x,y in((30.35,cy_),(47.3,36.95),(74.9,23.2)): ball('board',x,y,.11)
 ball('lorange',70,36.95,.12)
-for i in range(4): c.box('orangej',60.75,61.15,32.4+i*1.05,33.35+i*1.05,.06,.42);c.box('orangej',60.86,61.04,32.4+i*1.05,33.35+i*1.05,.42,.80)
-c.cyl('brown',(76.45,30.3,.05),(76.45,30.3,.85),.24,.27,n=20);c.cyl('blk',(76.45,30.3,.80),(76.45,30.3,.86),.275,n=20)
+def barrier(x,y,L=1.05):   # حاجز بلاستيك أحمر يمتد مع y
+    pr=[(-.24,.05),(-.24,.22),(-.13,.40),(-.09,.88),(.09,.88),(.13,.40),(.24,.22),(.24,.05)];n=len(pr);vs=[(x+a_,y+e,z) for e in(0,L) for a_,z in pr];fs=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
+    c.mesh('barr',vs,fs);c.mesh('barr',vs,[tuple(range(n))[::-1],tuple(range(n,2*n))])
+    for sx in(-1,1):
+        for i in range(3): y0=y+.16+i*.29;X_=x+sx*.125;c.mesh('barr',[(X_,y0,.46),(X_+sx*.03,y0+.03,.50),(X_+sx*.03,y0+.19,.50),(X_,y0+.22,.46),(X_-sx*.03,y0,.80),(X_+sx*.0,y0+.03,.76),(X_+sx*.0,y0+.19,.76),(X_-sx*.03,y0+.22,.80)],[q if sx>0 else q[::-1] for q in((1,2,6,5),(0,1,5,4),(2,3,7,6),(3,0,1,2)[::-1],(4,5,6,7))])
+BR=[41.0,39.55,38.45,34.6,33.5,32.4,31.3]
+for y in BR: barrier(60.55,y)
 c.obj('Courts','Courtyards')
 # ================= الحروف =================
 T=json.load(open(D5+'/text.json',encoding='utf8'))
@@ -891,33 +951,50 @@ ftext(south(W-2.35,YT-.16),'park',0,4.62,.62,'gold',.06,2.9,.07)
 ftext(FB_,'madaris',2.3,14.72,1.62,'letters',.08,4.35,.14);ftext(FB_,'fursan',2.3,11.12,1.62,'letters',.08,4.5,.14)
 ftext(FB_,'dip',3.45,8.02,.52,'letters',.06,2.25,.1);ftext(FB_,'dipE',1.15,8.02,.42,'letters',.06,2.2,.1);ftext(FB_,'spec',3.45,7.28,.52,'letters',.06,2.25,.1);ftext(FB_,'specE',1.15,7.28,.42,'letters',.06,2.2,.1)
 # لوحات الساحات
-def signboard(F,u0,z0,Wb,Hb,key):   # لوحة الساحة: أقواس متداخلة أخضر/بنفسجي بقاعدة برتقالية
-    fbox(s,F,'cap',u0-.04,u0+Wb+.04,0,.06,z0-.04,z0+Hb+.04);n=.064;m=u0+Wb/2;q=lambda mt,a,b,c,d,nn: fquad(s,F,mt,u0+a*Wb,u0+b*Wb,z0+c*Hb,z0+d*Hb,nn)
-    q('sgreen',0,.5,0,1,n);q('spink',.5,1,0,1,n);q('sorange',0,.24,0,.27,n+.007);q('sorange',.76,1,0,.27,n+.007)
-    for a,b,mt in((.12,.17,'sgreen'),(.83,.88,'spink')): pass
-    def disc(mt,rx,rz,nn,side=0):
-        K=36;a0,a1=(0,math.pi) if side==0 else ((math.pi/2,math.pi) if side<0 else (0,math.pi/2));pts=[(m+math.cos(a0+(a1-a0)*i/K)*rx,nn,z0+math.sin(a0+(a1-a0)*i/K)*rz) for i in range(K+1)]
-        for i in range(K): fpoly(s,F,mt,[(m,nn,z0),pts[i],pts[i+1]])
-    e=Wb*.30;k=Hb*.86
-    disc('spurple',e,k,n+.014);disc('sgreen',e*.955,k*.955,n+.021,1);disc('spink',e*.955,k*.955,n+.021,-1);disc('board',e*.83,k*.83,n+.028);disc('sgreen',e*.79,k*.79,n+.035,-1);disc('spurple',e*.79,k*.79,n+.035,1);disc('board',e*.70,k*.70,n+.042)
-    for i in range(4): fquad(s,F,'spurple' if i%2==0 else 'board',m-e*(.26-.035*i),m+e*(.26-.035*i),z0+Hb*.058*i,z0+Hb*.058*(i+1),n+.049)
-    ftext(F,key,m,z0+Hb*.31,Hb*.13,'spurple',n+.050,e*1.04,.02)
-    c_=z0+Hb*.80;rr=Hb*.135
-    for mt,ra,nn in(('spurple',rr*1.12,n+.049),('board',rr,n+.056)):
-        for i in range(28): a0,a1=2*math.pi*i/28,2*math.pi*(i+1)/28;fpoly(s,F,mt,[(m,nn,c_),(m+ra*math.cos(a0),nn,c_+ra*math.sin(a0)),(m+ra*math.cos(a1),nn,c_+ra*math.sin(a1))])
-    book(s,F,'spurple',m,c_-rr*.55,rr*.72,n+.066,.1)
-    # علم متدل وزينة خضراء
-    T=(m-Wb*.06,z0+Hb+.62);p0=F.p(T[0],.05,T[1]);s.cyl('metal',p0,F.p(T[0],.34,T[1]+.12),.012,n=6)
+def mural(F,u0,z0,Wb,Hb,sec,stage=True):   # جدارية القسم من الصور: ستارة خضراء وبنفسجية وقوس ودرج (الشعار كتاب مبسط)
+    n=.06;fbox(s,F,'cap',u0-.03,u0+Wb+.03,0,n,z0-.03,z0+Hb+.03);U=lambda a:u0+a*Wb;Zz=lambda b:z0+b*Hb;q=lambda mt,a,b,c_,d_,k:fquad(s,F,mt,U(a),U(b),Zz(c_),Zz(d_),n+.004*k)
+    def disc(mt,m,c_,rx,rz,k,a0=0,a1=2*math.pi,K=40):
+        pts=[(m+math.cos(a0+(a1-a0)*i/K)*rx,n+.004*k,c_+math.sin(a0+(a1-a0)*i/K)*rz) for i in range(K+1)]
+        for i in range(K): fpoly(s,F,mt,[(m,n+.004*k,c_),pts[i],pts[i+1]])
+    tx=lambda key,m,z,size,mt,k,mw:ftext(F,key,m,z,size,mt,n+.004*k,mw,.012)
+    m=u0+Wb/2
+    if stage:
+        q('sgreen',0,.5,0,1,1);q('mbrick',.5,1,0,1,1);q('board',.42,.58,.8,1,2)
+        for i in range(7): q('sgreen2',.015+i*.058,.032+i*.058,.18,.99-.05*(i%3),2);q('spurple',.97-i*.058-.0,.985-i*.058,.18,.99-.05*(i%3),2)
+        q('spurple',0,1,.12,.21,3);q('sgreen',0,1,0,.12,3)
+        ax=.225*Wb
+        for mt,k,e in(('sgreen',4,0),('spurple',5,.045),('board',6,.12)):
+            w_=ax-e*Hb*1.1;zt=Hb*.62-0*e;fquad(s,F,mt,m-w_,m+w_,z0+.13*Hb,z0+zt,n+.004*k);disc(mt,m,z0+zt,w_,Hb*(.33-e*1.0),k,0,math.pi)
+        for i in range(9): a_=math.pi*(i/8);disc('lampw',m+math.cos(a_)*(ax-.045*Hb*1.6),z0+Hb*.62+math.sin(a_)*Hb*.245,.045*Hb*.75,.045*Hb*.75,7,K=12)
+        for i in range(4): e=Wb*(.135-.022*i);q('board',.5-e/Wb,.5+e/Wb,.055*i+.01,.055*(i+1)+.01,8+i);q('cap',.5-e/Wb,.5+e/Wb,.055*(i+1)+.0,.055*(i+1)+.01,8+i)
+        fpoly(s,F,'spurple',[(m-Wb*.05,n+.05,z0+.01*Hb),(m+Wb*.05,n+.05,z0+.01*Hb),(m+Wb*.034,n+.05,z0+.235*Hb),(m-Wb*.034,n+.05,z0+.235*Hb)])
+        cz=z0+Hb*.735;disc('sgreen',m,cz,Hb*.145,Hb*.145,7);disc('board',m,cz,Hb*.137,Hb*.137,8);book(s,F,'spurple',m,cz-.075*Hb,.10*Hb,n+.04,.1)
+        tx('m_name',m,z0+Hb*.46,Hb*.115,'spink2',8,ax*1.62);tx('m_'+sec,m,z0+Hb*.34,Hb*.085,'sgreen2',8,ax)
+        for a0,mt,bd,ks in((.045,'sgreen','spurple',('v0','v1','v2','v3')),(.835,'spink2','sgreen',('r0','r1','r2','r3'))):
+            q(bd,a0-.008,a0+.128,.15,.66,9);q(mt,a0,a0+.12,.165,.645,10);mm=U(a0+.06);tx(ks[0],mm,Zz(.46),Hb*.085,'board',11,Wb*.085)
+            for i in range(3): tx(ks[i+1],mm,Zz(.355-.085*i),Hb*.06,'board',11,Wb*.10)
+        for a0,tl in((.11,1),(.30,1),(.70,-1),(.89,-1)):   # كشافات المسرح
+            p=[(U(a0)-.09*Hb,Zz(.84)),(U(a0)+.05*Hb,Zz(.90)),(U(a0)+.09*Hb,Zz(.76)),(U(a0)-.05*Hb,Zz(.72))];p=p if tl>0 else [(2*U(a0)-x_,z_) for x_,z_ in p][::-1];fpoly(s,F,'spink2',[(x_,n+.04,z_) for x_,z_ in p][::-1]);disc('board',U(a0)+tl*.07*Hb,Zz(.79),.03*Hb,.06*Hb,11,K=14)
+    else:   # جدارية المتوسط: لوح أبيض بين لوحين بنفسجي وأخضر
+        q('mbrick',0,1,.40,1,1);q('lbrick',0,1,0,.40,1)
+        for i in range(1,9): q('spink2',0,1,i/9-.004,i/9+.004,2)
+        for j in range(9):
+            for i in range(9): o_=.055*(j%2);a0=i*.11+o_;(q('spink2',a0,a0+.003,j/9,(j+1)/9,2) if a0<.99 else None)
+        for a0,b0,mt in((.235,.265,'sgreen2'),(.735,.765,'spink2')): q(mt,a0,b0,0,1,3)
+        q('spink2',.235,.765,.0,.09,3);q('board',.265,.735,.09,1,4)
+        for a0,mt,ks in((.115,'sgreen2',('v0','v1','v2','v3')),(.885,'spink2',('r0','r1','r2','r3'))):
+            mm=U(a0);fquad(s,F,mt,mm-.075*Wb,mm+.075*Wb,Zz(.40),Zz(1),n+.016);disc(mt,mm,Zz(.40),.075*Wb,.22*Hb,4,math.pi,2*math.pi);tx(ks[0],mm,Zz(.70),Hb*.12,'board',6,Wb*.10)
+            for i in range(3): tx(ks[i+1],mm,Zz(.54-.12*i),Hb*.085,'board',6,Wb*.11)
+        cz=z0+Hb*.76;disc('spink2',m,cz,Hb*.155,Hb*.155,6);disc('board',m,cz,Hb*.147,Hb*.147,7);book(s,F,'spurple',m,cz-.08*Hb,.105*Hb,n+.04,.1)
+        tx('m_name',m,z0+Hb*.40,Hb*.17,'spink2',6,Wb*.42);tx('m_'+sec,m,z0+Hb*.22,Hb*.12,'fblk',6,Wb*.24)
+    # العلم وحامله وكشاف صغير فوق الجدارية
+    fu=m-Wb*(.12 if stage else .02);z_=z0+Hb+(.55 if stage else .35);s.cyl('metal',F.p(fu+.45,.02,z_),F.p(fu,.42,z_+.10),.016,n=8);s.cyl('steeld',F.p(fu+.55,.02,z_-.15),F.p(fu+.55,.30,z_-.12),.02,n=8);fbox(s,F,'steeld',fu+.42,fu+.68,.24,.36,z_-.34,z_-.12)
+    K=9   # العلم يتدلى من السارية من الجدار للطرف
     for bk in(0,1):
-        pt=[(T[0]-.05,.30,T[1]+.05),(T[0]+.07,.26,T[1]+.04),(T[0]+.10,.20,T[1]-.75),(T[0]-.02,.24,T[1]-.95),(T[0]-.09,.22,T[1]-.6)];fpoly(s,F,'kgreen',pt[::-1] if not bk else pt)
-    for sg in(-1,1):
-        A=(T[0],T[1]+.02);B=(u0+Wb/2+sg*Wb*.62,z0+Hb*.72);K=11;pr=[(A[0]+(B[0]-A[0])*i/K,A[1]+(B[1]-A[1])*i/K-.42*4*(i/K)*(1-i/K)*.6) for i in range(K+1)]
         for i in range(K):
-            s.cyl('kgreen',F.p(pr[i][0],.17,pr[i][1]),F.p(pr[i+1][0],.17,pr[i+1][1]),.006,n=4,cap=False);x_=(pr[i][0]+pr[i+1][0])/2;y_=(pr[i][1]+pr[i+1][1])/2
-            for o in(0,1): tri=[(x_-.085,.172+.002*o,y_),(x_,.172+.002*o,y_-.2),(x_+.085,.172+.002*o,y_)];fpoly(s,F,'kgreen',tri if o else tri[::-1])
+            f0,f1=i/K,(i+1)/K;Q_=[(fu+.45-.45*f_+.035*math.sin(f_*8+e*2)*e,.05+.37*f_+.03*math.sin(f_*10)*e,z_+.01+.09*f_-e*(1.0-.12*abs(f_-.5))) for e,f_ in((1,f0),(1,f1),(0,f1),(0,f0))];fpoly(s,F,'kgreen',Q_ if not bk else Q_[::-1])
 CB=lambda x:Fr((x,CY,0),(-1,0,0),(0,1,0))
-signboard(CB(XW+16.85),0,.58,5.2,2.25,'signS');signboard(CB(W-XW-11.65),0,.58,5.2,2.25,'signP');signboard(Fr((46.0,NW,0),(1,0,0),(0,-1,0)),0,.75,6.4,2.75,'signM')
-for F_,u_,z_ in CANT: ftext(F_,'cant1' if abs(F_.N.y)>.5 else 'cant2' if F_.O.x>70 else 'cant0',u_,z_,.46,'spurple',.0,2.5,.05)
+mural(CB(XW+16.95),0,.75,5.5,1.75,'S');mural(CB(W-XW-11.15),0,.75,5.5,1.75,'P');mural(Fr((44.6,NW,0),(1,0,0),(0,-1,0)),0,.95,6.2,1.95,'M',False)
 s.obj('Emblem','Signs')
 # ================= الموقع الملاصق للمدرسة =================
 e=Geo()

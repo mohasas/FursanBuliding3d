@@ -1,7 +1,7 @@
 import bpy,math,time,json
 import numpy as np
 from mathutils import Vector as V
-OUT='D:/Downloads/Fursan_School/v5/web_data/';S=bpy.data.scenes['Fursan_V2'];bpy.context.window.scene=S;log={}
+OUT='D:/Downloads/Fursan_School/v6/web_data/';S=bpy.data.scenes['Fursan_V2'];bpy.context.window.scene=S;log={}
 S.render.engine='CYCLES';c=S.cycles;c.device='GPU';c.max_bounces=7;c.diffuse_bounces=5;c.transmission_bounces=6;c.use_adaptive_sampling=False;c.sample_clamp_indirect=6
 gnd=bpy.data.objects.get('FV_ground')
 hid=('FV_Building','FV_Tents','FV_Courts','FV_Site','FV_Grass')
@@ -59,8 +59,8 @@ for m in(0,1):
     for u in(4.4,12.4,21.2): sp(X(15.5+u),15.75,7.6,X(15.5+u),24,0,650,(1,.95,.86),125,.2,2)
     for v in(3,13,22.5): sp(X(15.75),15.5+v,7.6,X(24),15.5+v,0,650,(1,.95,.86),125,.2,2)
     for v in(5.6,): sp(X(44.75),15.5+v,7.6,X(36),15.5+v,0,600,(1,.95,.86),125,.2,2)
-for x in(46.4,54.5,57.2): sp(x,30.75,7.6,x,37,0,600,(1,.95,.86),125,.2,2)
-for x in(52,54): sp(x,29.3,3.82,x,29.3,0,150,(1,.9,.74),140,vis=2)
+for x in(46.4,54.5,58.6): sp(x,30.75,7.6,x,37,0,600,(1,.95,.86),125,.2,2)
+for x in(48.2,53,57.2): sp(x,29.4,3.34,x,29.4,0,150,(1,.9,.74),140,vis=2)
 for q in STL_: sp(q[0],q[1],q[2]-.05,q[0],q[1],0,1500,(1,.86,.64),135,.2,2)
 for q in CANT_: sp(q[0],q[1],q[2],q[0]-.01,q[1],q[2]-3,90,(1,.92,.78),130,.1,0)
 for (x,y) in((22.85,36.7),(37.6,36.7),(53,36.7),(68.4,36.7),(83.15,36.7),(22.85,22.7),(37.6,22.7),(68.4,22.7),(83.15,22.7)): sp(x+.5,y+.5,9.6,x+.2,y+.2,20,900,(1,.86,.66),135,.25,0)
