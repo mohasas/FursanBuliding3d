@@ -10,4 +10,5 @@ https://mohasas.github.io/FursanBuliding3d/
 - `places.json`: أسماء الأماكن ونصوص المرشد. `places.js` نسخته اللي يقرأها الموقع.
 - `audio/`: أصوات المرشد.
 - `tools/voice.py`: يولّد صوت أي مكان جديد أو تغيّر نصه. المفتاح من متغير البيئة `ELEVENLABS_API_KEY` ولا يُحفظ في أي ملف.
-- `blender/`: سكربتات بناء المجسم في Blender 5.3.
+- `blender/v8/`: سكربتات بناء النسخة الحالية في Blender 5.3. القديمة في `blender/`.
+- `docs/fursan-ground-floor-plan.jpg`: مخطط الدور الأرضي والكراج. المقاسات تقديرية.
