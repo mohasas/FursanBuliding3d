@@ -11,6 +11,7 @@ https://mohasas.github.io/FursanBuliding3d/
 - `tools/split.py`: لو طلعت من Blender نسخة قديمة الشكل (كل شيء داخل `index.html` و`inside.js`)، يحوّلها إلى ملفات `assets/`. لا ترفع `index.html` القديم مكان الجديد. بعد أي تغيير في الملفات غيّر رقم `VER` وأرقام `?v=` في `index.html`.
 - `floor2.js` و`assets/f2/`: الدور الثاني (المرحلة الثانوية). بابه الرمادي مركب على باب درج الثانوي، ويتحمّل لما تدخل الدرج. لا تعدلهم بيدك: عدّل صفحة الدور (`second-floor.html`) وشغّل `python3 tools/floor2.py second-floor.html`، وبعدها غيّر `VER`.
 - الموقع ما يفتح بالضغط على الملف مباشرة. للتجربة على جهازك: `python -m http.server` ثم افتح `http://localhost:8000`.
+- `assets/of/`: جناح المشرف العام (السكرتير والمكتب والاجتماعات) بخامات وإضاءة لحاله، يتحمّل بعد `in.bin`. كوده في `index.html` تحت عنوان «جناح المشرف العام». سكربتاته في `blender/v9-office/`: `office.py` الأثاث والغرف، و`bake.py` الإضاءة، و`pack.py` ثم `pack2.py` يطلّعون الملفات.
 - `places.json`: أسماء الأماكن ونصوص المرشد. `places.js` نسخته اللي يقرأها الموقع.
 - `audio/`: أصوات المرشد.
 - `tools/voice.py`: يولّد صوت أي مكان جديد أو تغيّر نصه. المفتاح من متغير البيئة `ELEVENLABS_API_KEY` ولا يُحفظ في أي ملف.
