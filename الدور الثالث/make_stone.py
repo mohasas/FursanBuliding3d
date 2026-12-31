@@ -43,7 +43,7 @@ def gran(base,con,tile,fn,q=0,neg=1.,pos=1.):
                 im[:,i*g+w]*=c
                 if tile==1: im[i*g+w]*=c
     save(O+'/'+fn,im[...,::-1].clip(5,250).astype(np.uint8),[1,93])
-gran((138,141,144),50,1,'g_floor.jpg',0);gran((140,144,145),47,2,'g_wall.jpg',1)
+gran((146,147,147),51,1,'g_floor.jpg',0);gran((147,149,148),48,2,'g_wall.jpg',1)
 gran((160,143,117),11,0,'g_brown.jpg',0,2.0,.7);gran((84,81,74),8,0,'g_olive.jpg',1,1.6,.9);gran((13,14,16),2.0,0,'g_black.jpg',0,.5,1.4)
 # walnut, horizontal grain
 y=np.arange(1024);r=np.random.default_rng(3);g=np.zeros((1024,1024))
