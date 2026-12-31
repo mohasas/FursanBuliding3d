@@ -173,7 +173,7 @@ kbd{font:600 13px/1 "IBM Plex Sans Arabic",sans-serif;background:var(--tint);bor
 <small>مجسم تقريبي من صور ومقاطع عامة، وليس موقعًا رسميًا للمدرسة. صوت المرشد من ElevenLabs.</small></div></nav>
 <div id="err"></div>
 <div id="lost" role="alert"><div><b id="lostT"></b><p id="lostP"></p><button class="big" id="lostB">حدّث الصفحة</button></div></div>
-<script src="lib/three.min.js?v=12312000"></script><script src="lib/fflate.min.js?v=12312000"></script><script src="places.js?v=12312000"></script>
+<script src="lib/three.min.js?v=12312130"></script><script src="lib/fflate.min.js?v=12312130"></script><script src="places.js?v=12312130"></script>
 <script>(function(){
 'use strict';
 var T=THREE,$=function(i){return document.getElementById(i);},B=document.body,PI=Math.PI;
@@ -198,7 +198,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
 R.toneMapping=T.CustomToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.info.autoReset=false;
 var S=new T.Scene(),cam=window.__cam=new T.PerspectiveCamera(42,1,1,3000),root=new T.Group(),mirror=new T.Group();cam.rotation.order='YXZ';S.add(root);
 var dirty=true,dprK=1;
-var VER='12312000';
+var VER='12312130';
 var U={day:{value:null},nl:{value:null},ns:{value:null},NI:{value:0},trans:{value:new T.Color(0,0,0)},lit:{value:0},RV:{value:new T.Vector2(999,0)},tm:{value:0},CL:{value:0},OFW:{value:0},DX:{value:0}};
 
 function noiseTex(){
@@ -811,7 +811,7 @@ function loadX(){if(xS)return xP;xS=1;xPH.b.forEach(function(b){IBX.C.push(b);})
   h.sec.forEach(function(sc){var leaf=sc.slice(0,5)==='leaf_',id=leaf?sc.slice(5):sc.slice(2),tg=leaf?(id==='st'?'st':'co'):id[0]==='k'?'co':id;h[sc].forEach(function(e){if(e.n==='mir')return;var g=geom(e),U_=new Float32Array(e.v*2),i;for(i=0;i<e.v;i++){U_[i*2]=e.w[i*2]/65535*e.uo[2]+e.uo[0];U_[i*2+1]=e.w[i*2+1]/65535*e.uo[3]+e.uo[1];}g.setAttribute('uv',new T.BufferAttribute(U_,2));
    var k=e.n+tg+leaf,m=cache[k];if(!m){m=cache[k]=ofMat(e.n,h.mats[e.n],tg,tx,env,leaf,XU);m.name='x_'+e.n;m.userData.tg=tg;xM.push(m);}var o=new T.Mesh(g,m);o.name='x_'+e.n;o.userData.tg=id;o.renderOrder=OFLR[e.n]?3:m.transparent?5:0;(leaf?(lv[id]||(lv[id]=new T.Group())):gX).add(o);});});
   // الدرف: [المجسم، x، z، مقفل، الفتح]
-  var by={};h.doors.forEach(function(d,i){var g=new T.Group();lv[d[0]].children.forEach(function(o){g.add(o.clone());});var st=d[0]==='st',c=d[3]*PI/180,o=(d[3]+d[4])*PI/180,x=(d[1]+66.25)/1.25,y=(23.75-d[2])/1.25,id=st?(i<2?'w1':'w2'):d[0]==='dc'?'cl':d[0]==='dw'?(d[1]<0?'w1':'w2'):'tr';g.position.set(d[1],0,d[2]);g.rotation.y=c;g.userData.tg=st?id:'D'+id;gX.add(g);
+  var by={};h.doors.forEach(function(d,i){var g=new T.Group();lv[d[0]].children.forEach(function(o){g.add(o.clone());});var st=d[0]==='st',c=d[3]*PI/180,o=(d[3]+d[4])*PI/180,x=(d[1]+66.25)/1.25,y=(23.75-d[2])/1.25,id=st?(i<3?'w1':'w2'):d[0]==='dc'?'cl':d[0]==='dw'?(d[1]<0?'w1':'w2'):'tr';g.position.set(d[1],0,d[2]);g.rotation.y=c;g.userData.tg=st?id:'D'+id;gX.add(g);
    var G=by[st?i:id];if(!G){G=by[st?i:id]={k:st?'fg':'dk',lk:0,n:st?'حمام':{w1:'دورة المياه',w2:'دورة المياه',cl:'العيادة',tr:'قاعة التدريب'}[id],z:.76,h:2.1,on:false,l:[],r:st?.72:0,id:id,x:st?x:id==='tr'?93.1:x-.397,y:st?y+.272:id==='tr'?7.55:y,b:null};G.b=st?[x-.03,x+.03,y,y+.55,.76,2.86]:id==='tr'?[93.12,93.24,6.72,8.38,.76,2.86]:[x-.80,x,y-.04,y+.04,.76,2.86];if(!st)XD_[id]=G;IDR.push(G);IBX.C.push(G.b);}G.l.push({g:g,c:c,o:o,a:c});});
   h.col.forEach(function(c){IBX.C.push(c);});DR.push([80.2,9.9,.76,.75,0,0,0,0,'غرفة التحكم مقفلة',0,-1]);xMirs(h.mir,env);xPH.b.forEach(function(b){b[4]=-60;b[5]=-50;});gC.remove(xPH);if(refl)mirX();return warm_().then(turn);}).then(function(){xS=2;visIn(true);mLast='';PLN={};dirty=true;xQ.forEach(function(f){f();});xQ=[];setTimeout(loadOf,900);}).catch(function(e){xS=3;window.console&&console.warn('x10',e);xQ.forEach(function(f){f();});xQ=[];setTimeout(loadOf,900);});}
 function mirX(){if(mX.children.length||xS<1||!gX.children.length)return;gX.children.forEach(function(o){if(o.isMesh&&!/^x_(mfl|pfl|glw|pskt|gls|gl2|mirror|acr)$/.test(o.name))mX.add(o.clone());});IDR.forEach(function(G){G.l.forEach(function(q){if(q.g.parent===gX&&!q.m){q.m=q.g.clone();mX.add(q.m);}});});}

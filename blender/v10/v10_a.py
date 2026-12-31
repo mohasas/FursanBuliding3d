@@ -186,26 +186,46 @@ def slatp(w,h):   # باب ألمنيوم مقفل مسطح يواجه +y
     b=.08
     for u in((-w/2+.003,-w/2+b,.01,h-.003),(w/2-b,w/2-.003,.01,h-.003),(-w/2+b,w/2-b,.01,.01+b),(-w/2+b,w/2-b,h-b,h-.003)): q.rb('alw',u[0],u[1],0,.022,u[2],u[3],.004)
     n=int((h-2*b)/.072);p=(h-2*b-.01)/n;[q.rb('slt',-w/2+b,w/2-b,0,.015,.01+b+i*p+.0015,.01+b+(i+1)*p-.0015,.002,skip='lrk') for i in range(n)]
+M['ylw']=((.940,.546,.004),None,None,1,.34,0,0);M['yl2']=((.80,.43,.003),None,None,1,.45,0,0)
+def wheel(x,y,z,r,w=.022,m='blk',hub='chr',sp=0):   # عجلة محورها x
+    with q.at(x,y,0,z):
+        with q.rot('y',90): q.lathe(m,[(r-.022,-w/2),(r-.004,-w/2),(r,-w/4),(r,w/4),(r-.004,w/2),(r-.022,w/2),(r-.022,-w/2)],26,crease=40);q.cyl(hub,0,0,-w*.55,w*.55,r*.16,10);[q.tube(hub,[(0,0,0),(math.cos(t)*(r-.02),math.sin(t)*(r-.02),0)],.0022 if sp>10 else r*.10,5) for t in np.linspace(0,2*math.pi,sp or 5,endpoint=False)]
+def caster(x,y,r=.05,z=.0): wheel(x,y,r,r,.022,'blk','gry');q.box('slv',x-.016,x+.016,y-.012,y+.012,r*1.3,r*2.05);[q.box('slv',x+s*.014-.0015,x+s*.014+.0015,y-.014,y+.014,r*.8,r*1.9) for s in(-1,1)]
+def mopb():   # سطل غسيل أصفر بعصّارة وعجلات. الطول على x والملصق على +y
+    R=lambda a,b,z,r=.05,dx=0:[(x+dx,y,z) for x,y in rpoly([(-a,-b,r),(a,-b,r),(a,b,r),(-a,b,r)],5)]
+    q.loft('ylw',[R(.215,.115,.105),R(.225,.125,.14),R(.262,.152,.42),R(.285,.172,.425),R(.288,.175,.442),R(.262,.150,.446),R(.255,.144,.43),R(.222,.120,.15)],caps=False,crease=40);q.poly('ylw',R(.215,.115,.105)[::-1]);q.poly('yl2',R(.222,.120,.15))
+    for sx in(-1,1):
+        for sy in(-1,1): q.rb('ylw',*sorted((sx*.235,sx*.145)),*sorted((sy*.132,sy*.075)),.085,.15,.012,2);caster(sx*.192,sy*.105,.038);q.cyl('blk',sx*.192,sy*.105,.076,.09,.016,10)
+    with q.at(.03,.1492,0,0):
+        with q.rot('x',5.0,(0,0,.28)): xf('wfl',-.115,.115,.165,.395,.0015,'atx')
+    D=.108   # العصارة: سلة مايلة فوق الطرف
+    q.loft('ylw',[R(.105,.100,.30,.02,-D),R(.135,.132,.44,.03,-D),R(.143,.138,.565,.03,-D),R(.150,.145,.570,.03,-D),R(.150,.145,.582,.03,-D),R(.136,.131,.584,.03,-D),R(.128,.124,.44,.03,-D),R(.098,.093,.31,.02,-D)],caps=False,crease=40);q.poly('yl2',R(.098,.093,.31,.02,-D));q.poly('ylw',R(.105,.100,.30,.02,-D)[::-1])
+    for i in range(5):
+        for j in range(3): q.box('blk',-D-.09+i*.045-.007,-D-.09+i*.045+.007,-.1262+j*.0012,-.1252+j*.0012,.47+j*.032,.484+j*.032)
+    q.tube('gry',[(.045,-.10,.47),(.045,.10,.47)],.017,12);q.rb('yl2',.03,.075,-.035,.035,.42,.50,.01,2)
+    q.tube('gry',[(.045,.03,.47),(.085,.03,.53)],.021,12);q.tube('ssl',cat([(.075,.03,.515),(.16,.03,.64),(.215,.03,.74),(.285,.03,.83)],6),.0125,10);q.tube('blk',[(.27,.03,.811),(.278,.03,.821),(.375,.03,.945),(.381,.03,.953)],[.014,.020,.020,.012],12)
+    q.tube('ssl',rnd([(-.290,0,.415),(-.290,.06,.37),(-.255,.196,.215),(.255,.196,.215),(.290,.06,.37),(.290,0,.415)],.03),.0035,7);q.tube('blk',[(-.06,.196,.215),(.06,.196,.215)],.011,10)
+    q.col(-.30,.36,-.19,.21,0,.6)
 def washroom(tg,x0,x1,dc,xb,wx,mat,bk2,hook,hx):
-    q.tag=tg;ys1=NY-1.75;L1=1.35;a1=ys1-.12-L1;b1=ys1-.12;b2=a1-.14;a2=b2-L1;ye=a2-.14;xi=xb+.27;DWD=1.10;c1,c2=(a1+b1)/2,(a2+b2)/2
+    q.tag=tg;ys1=NY-1.75;L1=1.28;a1=ys1-.12-L1;b1=ys1-.12;b2=a1-.14;a2=b2-L1;b3=a2-.14;a3=b3-L1;ye=a3-.14;xi=xb+.27;DWD=1.10;c1,c2,c3=(a1+b1)/2,(a2+b2)/2,(a3+b3)/2
     flo('mfl',x0,x1,S0,NY);
     with q.at(x1,NY,180): mw(mat,x1-x0,WH,[(x1-dc-DWD/2,x1-dc+DWD/2,0,2.15)])
     with q.at(x0,NY,-90): mw(mat,NY-S0,WH,uo=.6)
     with q.at(x1,ys1,90): mw(mat,NY-ys1,WH,uo=1.2)
     with q.at(xb,ys1,0): mw(mat,x1-xb,WH,uo=1.8)
-    with q.at(xb,ye,90): mw(mat,ys1-ye,WH,[(c2-.40-ye,c2+.40-ye,0,2.10),(c1-.40-ye,c1+.40-ye,0,2.10)],uo=.3)
+    with q.at(xb,ye,90): mw(mat,ys1-ye,WH,[(c-.40-ye,c+.40-ye,0,2.10) for c in(c3,c2,c1)],uo=.3)
     with q.at(x1,ye,180): mw(mat,x1-xb,WH,uo=.9)
     with q.at(x1,S0,90): mw(mat,ye-S0,WH,uo=2.1)
     with q.at(x0,S0,0): mw(mat,x1-x0,WH,[(max(wx-1.25-x0,0),min(wx+1.25,x1)-x0,.80,2.14)],uo=1.5)
     win(wx,mat);rolb(wx,1.56,2.58,1.30)
-    for c_ in(c1,c2):   # كتف الباب الرخام
+    for c_ in(c1,c2,c3):   # كتف الباب الرخام
         for s in(-1,1): y=c_+s*.40;p=[(xb,y,0),(xi,y,0),(xi,y,2.10),(xb,y,2.10)];q.quad(mat,*(p if s>0 else [p[1],p[0],p[3],p[2]]),uv=(.1,0,.1+xi-xb,2.1))
         q.quad(mat,(xb,c_+.40,2.10),(xi,c_+.40,2.10),(xi,c_-.40,2.10),(xb,c_-.40,2.10),uv=(0,0,xi-xb,.8));stfr(xi-.035,c_)
         W_('st',tg,xi-.035,c_)
-    cabin(0,a1,b1,xi,x1,mat,mat);cabin(1,a2,b2,xi,x1,mat,bk2)
+    cabin(0,a1,b1,xi,x1,mat,mat);cabin(1,a2,b2,xi,x1,mat,bk2);cabin(2,a3,b3,xi,x1,mat,mat)
     ox,oy=(x0+x1)/2-3,NY-6.6-.25;cei2(x0,x1,S0,NY,WH,ox,oy)
     xm=(x0+xb)/2
-    for x,y in((dc-.35,NY-.85),(xm,NY-1.1),(xm,NY-3.0),(xm,NY-4.9),(x1-.85,S0+.75)): spot(x,y,WH,17)
+    for x,y in((dc-.35,NY-.85),(xm,NY-1.1),(xm,NY-3.0),(xm,NY-4.9),(x1-.85,(S0+ye)/2)): spot(x,y,WH,17)
     for y in(NY-2.3,NY-4.4): rvent(x0+.55,y,WH)
     sprk(xm+.2,S0+1.0,WH);sprk(xm,NY-2.1,WH);smok(xm+.1,NY-3.9,WH)
     yc=5.05;Lc=yc-S0
@@ -229,11 +249,11 @@ def washroom(tg,x0,x1,dc,xb,wx,mat,bk2,hook,hx):
                 [q.tube('nvy',[(s*.24,.018,0),(s*.24,.018,.035)],.005,8) for s in(-1,1)];[q.tube('chr',rnd([(x,.018,.0),(x,.024,-.03),(x,.05,-.035),(x,.055,-.01)],.012),.0035,6) for x in np.linspace(-.20,.20,6)]
     with q.at(x1-.28,ys1+.26): ribbin()
     drainp(x0+1.05,NY-.75);drainp(x0+.80,3.1)
-    with q.at((xb+x1)/2+.1,ye,180): slatp(.70,2.02)
+    with q.at(xb+.42,(S0+ye)/2-.035,90): mopb()   # سطل الغسيل بعد الحمام الثالث
     with q.at(xb,(c1+c2)/2,90,.35): None
     # سماكات وحواجز
-    for r in((xb,x1,b1,ys1),(xb,x1,b2,a1),(xb,x1,ye,a2)): CW.append((*r,0,WH))
-    for lo,hi in((a1,b1),(a2,b2)): c_=(lo+hi)/2;CW.append((xb,xi,lo,c_-.40,0,WH));CW.append((xb,xi,c_+.40,hi,0,WH));CW.append((x1-.165,x1,lo,hi,0,1.12))
+    for r in((xb,x1,b1,ys1),(xb,x1,b2,a1),(xb,x1,b3,a2),(xb,x1,ye,a3)): CW.append((*r,0,WH))
+    for lo,hi in((a1,b1),(a2,b2),(a3,b3)): c_=(lo+hi)/2;CW.append((xb,xi,lo,c_-.40,0,WH));CW.append((xb,xi,c_+.40,hi,0,WH));CW.append((x1-.165,x1,lo,hi,0,1.12))
     BOX(tg,x0,x1,S0,NY,'N',(dc,DWD))
 CW=[];ST=[];RM_={}
 def W_(k,tg,x,y): ST.append((k,tg,x,y))
