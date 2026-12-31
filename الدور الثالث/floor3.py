@@ -32,14 +32,14 @@ def mat(n, c=(.8, .8, .8), r=.5, me=0, img=None, em=0, alpha=1, tr=0, size=None,
         if em: nt.links.new(t.outputs[0], p.inputs['Emission Color'])
     M[n] = (m, size); return m
 mat('floor', img='g_floor.jpg', r=.09, size=1.8); mat('gran', img='g_wall.jpg', r=.13, size=1.8)
-mat('brown', img='g_brown.jpg', r=.09, size=1.8); mat('olive', img='g_olive.jpg', r=.09, size=1.8); mat('black', img='g_black.jpg', r=.07, size=1.8)
-mat('wall', (.905, .90, .91), .62); mat('ceil', (.86, .865, .87), .75); mat('ceilp', (.90, .90, .90), .8)
+mat('brown', img='g_brown.jpg', r=.09, size=1.8); mat('olive', img='g_olive.jpg', r=.09, size=1.8); mat('black', img='g_black.jpg', r=.20, size=1.8)
+mat('wall', (.905, .90, .91), .62); mat('ceil', (.925, .93, .935), .7); mat('ceilp', (.94, .94, .94), .8)
 mat('wood', img='wood.jpg', r=.38, size=.55); mat('woodd', (.17, .125, .105), .4)
-mat('ddoor', (.175, .18, .195), .42); mat('dframe', (.13, .135, .145), .4); mat('gdoor', (.70, .71, .70), .38); mat('gframe', (.60, .61, .60), .4)
-mat('steel', (.72, .72, .73), .2, 1); mat('steelb', (.74, .735, .72), .17, 1); mat('mirror', (.80, .80, .82), .06, 1); mat('alu', (.70, .71, .72), .35, .8)
-mat('blk', (.04, .04, .045), .45); mat('red', (.72, .05, .07), .3); mat('white', (.90, .90, .90), .4); mat('plast', (.84, .84, .82), .4)
-mat('film', (.31, .375, .46), .14); mat('filmg', (.36, .47, .48), .16); mat('frost', (.56, .64, .61), .25, alpha=.90); mat('glass', (.80, .88, .85), .02, alpha=.10)
-mat('gedge', (.42, .60, .54), .1); mat('lamp', (1, .985, .97), .5, em=7); mat('vis', (.80, .80, .73), .12, em=.55); mat('viso', (.93, .74, .55), .15, em=.75); mat('visg', (.80, .82, .84), .1, em=.25)
+mat('ddoor', (.178, .185, .20), .36); mat('dframe', (.168, .175, .19), .36); mat('gdoor', (.70, .71, .70), .38); mat('gframe', (.60, .61, .60), .4)
+mat('steel', (.80, .80, .81), .26, 1); mat('steelb', (.74, .735, .72), .17, 1); mat('mirror', (.80, .80, .82), .06, 1); mat('alu', (.80, .805, .81), .28, .8)
+mat('blk', (.04, .04, .045), .45); mat('red', (.66, .10, .11), .28); mat('white', (.90, .90, .90), .4); mat('plast', (.84, .84, .82), .4)
+mat('film', (.27, .315, .40), .03, .42); mat('filmg', (.33, .41, .46), .035, .38); mat('frost', (.63, .69, .665), .25, alpha=.90); mat('glass', (.80, .88, .85), .02, alpha=.10)
+mat('gedge', (.42, .60, .54), .1); mat('lamp', (1, .985, .97), .5, em=7); mat('vis', (.80, .82, .81), .06, em=.5); mat('visd', (.075, .08, .085), .03); mat('visc', (.74, .73, .68), .05, em=.6); mat('seam', (.135, .135, .14), .3); mat('rub', (.03, .03, .035), .5); mat('groove', (.70, .705, .71), .8); mat('edge', (.42, .425, .43), .8); mat('plas', (.86, .86, .85), .9); mat('chrome', (.80, .80, .81), .08, 1); mat('acr', (.93, .95, .95), .03, alpha=.35); mat('stk', (.62, .66, .67), .5); mat('viso', (.93, .74, .55), .15, em=.75); mat('visg', (.80, .82, .84), .1, em=.25)
 mat('tilew', (.87, .88, .88), .12); mat('tileb', (.33, .35, .43), .14); mat('tilef', (.85, .82, .77), .2); mat('tilep', (.86, .80, .77), .25); mat('grout', (.62, .62, .62), .8)
 mat('pink', (.92, .895, .925), .3); mat('chair', (.07, .07, .08), .6); mat('jug', (.86, .86, .76), .45); mat('bag', (.03, .03, .035), .28); mat('bin', (.36, .38, .41), .5)
 mat('mop', (.55, .05, .13), .4); mat('wstick', (.66, .47, .30), .6); mat('pipe', (.45, .20, .13), .45); mat('desk', (.42, .12, .25), .4); mat('dtop', (.83, .80, .74), .4)
@@ -104,10 +104,18 @@ def wall(F, u0, u1, ops=(), top=None, w=True, wm='wall', ends=(0, 0), b0=0, b1=0
         last = b is None; wains(F, c, a, e0, ends[1] if last else 1)
         if not last: c = b; e0 = 1
 def wains(F, a, b, l=0, r=0):
-    if b - a < .03: return
+    if b - a < .13: return   # القطع الضيقة جنب الأبواب دهان بدون رخام
     t = .11 if b - a > .3 else .05; F.box(W, 'gran', a, b, 0, .018, BASE, CAP0, 'tb'); F.box(W, 'black', a, b, 0, .024, 0, BASE, 'b'); F.box(W, 'black', a - .004 * (not l), b + .004 * (not r), 0, .036, CAP0, CAP1)
+    F.box(W, 'black', a - .004 * (not l), b + .004 * (not r), .036, .041, CAP1 - .022, CAP1 - .006)
     if l: F.box(W, 'black', a, a + t, 0, .024, BASE, CAP0)
     if r: F.box(W, 'black', b - t, b, 0, .024, BASE, CAP0)
+def seams(F, a, b, l=1, r=1):   # خطوط الفواصل واللحام بين قطع الرخام الأسود
+    k = a + .11 + .6
+    while k < b - .05: F.box(W, 'seam', k - .0008, k + .0008, .036, .0416, CAP0 + .001, CAP1 - .022); F.box(W, 'seam', k - .0008, k + .0008, .024, .0245, .002, BASE - .002); k += .6
+    for u, sg, ok in ((a, 1, l), (b, -1, r)):
+        if not ok: continue
+        q = [(u + sg * .004, CAP1 - .024), (u + sg * .110, CAP0 + .002), (u + sg * .1125, CAP0 + .002), (u + sg * .0065, CAP1 - .024)]; P = [F.p(x, .0365, z) for x, z in q]; W.poly('seam', P if (sg > 0) != (F.flip) else P[::-1])
+        F.box(W, 'seam', u + (.002 if sg > 0 else -.108), u + (.108 if sg > 0 else -.002), .024, .0245, .70, .7016)
 def rrect(F, g, m, u0, u1, n, z0, z1, r, k=6):   # مستطيل بزوايا دائرية
     P = []
     for cu, cz, s in ((u1 - r, z0 + r, -90), (u1 - r, z1 - r, 0), (u0 + r, z1 - r, 90), (u0 + r, z0 + r, 180)):
@@ -139,6 +147,37 @@ def door(F, u0, u1, top, style, hinge=0, deg=0, dep=.20, paper=None, vis='vis', 
         if deg: rrect(L, D_, vis, c - .118, c + .118, -dep - .043, 1.29, 1.86, .06)
         if paper: L.pic(paper, c - .175, c + .175, n + .006, .70, 1.19, .004)
     if kick: L.box(D_, 'steel', a + .03, b - .03, n, n + .004, .05, .19)
+def tube_rr(L, g, m, u0, u1, n, z0, z1, r, w, k=8):   # إطار مطاطي حول الزجاج
+    P = []
+    for cu, cz, a0 in ((u1 - r, z0 + r, -90), (u1 - r, z1 - r, 0), (u0 + r, z1 - r, 90), (u0 + r, z0 + r, 180)):
+        for i in range(k + 1): a = math.radians(a0 + 90 * i / k); P.append(L.p(cu + r * math.cos(a), n, cz + r * math.sin(a)))
+    g.tube(m, P + P[:1], w, 6)
+def cdoor(F, u0, u1, top, knob_side=1, tag=None, post=None, vis='vis', gap=.014, deg=0):
+    """باب فصل: حلق عريض ودرجتان، ورقة غاطسة 20 سم، زجاج بزوايا دائرية، مقبض وقفل. knob_side=1 المقبض عند u1"""
+    c0, t, dep = .092, .125, .205
+    for a, b, a1, b1 in ((u0, u0 + c0, u0 + c0, u0 + t), (u1 - c0, u1, u1 - t, u1 - c0)):
+        F.box(D_, 'dframe', a, b, -TH, .024, 0, top); F.box(D_, 'dframe', a1, b1, -TH, .004, 0, top - c0)
+    F.box(D_, 'dframe', u0 + c0, u1 - c0, -TH, .024, top - c0, top); F.box(D_, 'dframe', u0 + t, u1 - t, -TH, .004, top - t, top - c0)
+    F.box(D_, 'rub', u0 + c0 - .0008, u0 + c0 + .0008, .0235, .0246, 0, top); F.box(D_, 'rub', u1 - c0 - .0008, u1 - c0 + .0008, .0235, .0246, 0, top)   # خط تجميع الحلق
+    for a, b in ((u0 - gap, u0), (u1, u1 + gap)): F.box(W, 'plas', a, b, 0, .0375, 0, CAP1 if gap > .015 else CAP1 - .004)
+    a, b = u0 + t, u1 - t; hu = a if knob_side > 0 else b; L = Hin(F, hu, -dep, deg, 1 if knob_side > 0 else -1) if deg else F; z1 = top - t; n = -dep
+    L.box(D_, 'ddoor', a + .003, b - .003, n - .04, n, .008, z1 - .003); c = (a + b) / 2; v = (c - .145, c + .145, 1.235, 1.820)
+    rrect(L, D_, 'rub', v[0] - .006, v[1] + .006, n + .001, v[2] - .006, v[3] + .006, .066, 8); rrect(L, D_, vis, v[0], v[1], n + .002, v[2], v[3], .060, 8); tube_rr(L, D_, 'rub', v[0] - .002, v[1] + .002, n + .002, v[2] - .002, v[3] + .002, .062, .0042)
+    k = b - .052 if knob_side > 0 else a + .052; q = lambda u, m, z: L.p(u, n + m, z)
+    D_.cyl('chrome', q(k, 0, 1.065), q(k, .008, 1.065), .029, .027, n=24); D_.cyl('chrome', q(k, .008, 1.065), q(k, .030, 1.065), .012, n=16); D_.cyl('chrome', q(k, .030, 1.065), q(k, .046, 1.062), .017, .028, n=24); D_.cyl('chrome', q(k, .046, 1.062), q(k, .060, 1.060), .028, .021, n=24)
+    D_.cyl('chrome', q(k, 0, .985), q(k, .012, .985), .026, .023, n=24); L.box(D_, 'rub', k - .0022, k + .0022, n + .012, n + .0128, .974, .992); D_.cyl('chrome', q(k, .012, .990), q(k, .016, .990), .008, n=14)
+    if post: L.pic(post, c - .168, c + .168, n + .004, .675, 1.151, .003)
+    if tag: F.quad(D_, pmat('t_%d' % tag), u0 + .085, u0 + .145, .0255, top - .027, top - .002, True); F.quad(D_, 'stk', u0 + .001, u0 + .028, .0255, top - .036, top - .002)
+def plate(F, k, u, z=1.80, w=.36, h=.068):   # لوحة القاعة: أكريليك شفاف فوقه صفيحة ومسماران
+    F.box(P_, 'acr', u - w / 2 - .004, u + w / 2 + .010, .017, .021, z - h / 2 - .006, z + h / 2 + .006); F.box(P_, 'alu', u - w / 2, u + w / 2, .0212, .0222, z - h / 2, z + h / 2); F.quad(P_, pmat(k), u - w / 2, u + w / 2, .0225, z - h / 2, z + h / 2, True)
+    for sg in (-1, 1): P_.cyl('steel', F.p(u + sg * (w / 2 - .015), 0, z), F.p(u + sg * (w / 2 - .015), .030, z), .0095, n=18); P_.cyl('steel', F.p(u + sg * (w / 2 - .015), .030, z), F.p(u + sg * (w / 2 - .015), .032, z), .0095, .007, n=18)
+def sched(F, k, u, z=1.56, w=.262, h=.328):   # إطار جدول الفصل بزوايا دائرية
+    for i in range(5): f = i / 4 * math.pi / 2; e = .012 * (1 - math.cos(f)); rrect(F, P_, 'white', u - w / 2 + e, u + w / 2 - e, .004 + .012 * math.sin(f), z - h / 2 + e, z + h / 2 - e, .020)
+    r = .020; P = []
+    for cu, cz, s0 in ((u + w / 2 - r, z - h / 2 + r, -90), (u + w / 2 - r, z + h / 2 - r, 0), (u - w / 2 + r, z + h / 2 - r, 90), (u - w / 2 + r, z - h / 2 + r, 180)):
+        for i in range(7): a = math.radians(s0 + 15 * i); P.append((cu + r * math.cos(a), cz + r * math.sin(a)))
+    for (a, b), (c, d) in zip(P, P[1:] + P[:1]): q = [F.p(a, 0, b), F.p(c, 0, d), F.p(c, .012, d), F.p(a, .012, b)]; P_.poly('white', q if not F.flip else q[::-1])
+    F.quad(P_, pmat(k), u - w / 2 + .013, u + w / 2 - .013, .0168, z - h / 2 + .013, z + h / 2 - .013, True)
 def door2(F, u0, u1, top, vis=False, note=False, hs=1):
     t = .07
     for a, b in ((u0, u0 + t), (u1 - t, u1)): F.box(D_, 'gframe', a, b, -TH, .015, 0, top)
@@ -149,26 +188,39 @@ def door2(F, u0, u1, top, vis=False, note=False, hs=1):
         for u in ((a + c) / 2, (c + b) / 2): F.box(D_, 'white', u - .165, u + .165, n, n + .010, 1.10, 1.77); F.quad(D_, 'visg', u - .135, u + .135, n + .012, 1.13, 1.74)
     if note: F.pic('a4l', c + .01, c + .35, n + .012, 1.60, 1.86, .008)
 def window(F, u0, u1, z0=1.25, z1=1.71, m='film'):
-    d = -.17; F.box(D_, 'alu', u0, u1, d - .04, d + .03, z0, z0 + .035); F.box(D_, 'alu', u0, u1, d - .04, d + .03, z1 - .035, z1); w = (u1 - u0) / 3
-    for i in range(4): u = min(max(u0 + i * w, u0 + .02), u1 - .02); F.box(D_, 'alu', u - .02, u + .02, d - .04, d + .028 - .012 * (i % 2), z0 + .035, z1 - .035)
-    F.box(D_, 'alu', u0 + w + .05, u0 + w + .075, d - .02, d + .01, z0 + .035, z1 - .035); F.box(D_, m, u0 + .001, u1 - .001, d - .03, d, z0 + .001, z1 - .001)
+    d = -.165; w = (u1 - u0) / 3; F.box(D_, 'alu', u0, u1, d - .05, d + .03, z0, z0 + .022); F.box(D_, 'alu', u0, u1, d - .05, d + .03, z1 - .040, z1)
+    for a, b in ((u0, u0 + .02), (u1 - .02, u1)): F.box(D_, 'alu', a, b, d - .05, d + .028, z0 + .022, z1 - .040)
+    for i in range(3):   # الضلفة الوسطى للأمام
+        a, b, n = u0 + i * w + (.02 if i == 0 else -.018), u0 + (i + 1) * w - (.02 if i == 2 else -.018), d + (.012 if i == 1 else -.018); lo, hi = z0 + .0225, z1 - .0405
+        for p, q in ((a, a + .036), (b - .036, b)): F.box(D_, 'alu', p, q, n - .014, n + .010, lo, hi)
+        F.box(D_, 'alu', a + .036, b - .036, n - .014, n + .010, lo, lo + .030); F.box(D_, 'alu', a + .036, b - .036, n - .014, n + .010, hi - .028, hi)
+        for p, q, e, f in ((a + .036, a + .040, lo + .030, hi - .028), (b - .040, b - .036, lo + .030, hi - .028), (a + .040, b - .040, lo + .030, lo + .034), (a + .040, b - .040, hi - .032, hi - .028)): F.box(D_, 'rub', p, q, n - .008, n + .004, e, f)
+        F.box(D_, m, a + .040, b - .040, n - .006, n, lo + .034, hi - .032)
+    for u in (u0 + w, u0 + 2 * w): F.box(D_, 'white', u - .010, u + .010, d + .022, d + .032, (z0 + z1) / 2 - .035, (z0 + z1) / 2 + .025)
 def sign(F, k, u, z=1.80, w=.36, h=.075): F.box(P_, 'glass' if k == 's_blank' else 'lcd', u - w / 2, u + w / 2, .012, .017, z - h / 2, z + h / 2); F.quad(P_, pmat(k), u - w / 2 + .004, u + w / 2 - .004, .019, z - h / 2 + .004, z + h / 2 - .004, True); [P_.cyl('steel', F.p(u + s * (w / 2 - .018), 0, z), F.p(u + s * (w / 2 - .018), .026, z), .011, n=12) for s in (-1, 1)]
 def paper(F, u, z=1.52): F.pic('a4', u - .125, u + .125, .012, z - .175, z + .175)
 def socket(F, u, z=.52): F.box(P_, 'white', u - .043, u + .043, .018, .028, z - .043, z + .043)
 def callpt(F, u, z=1.27): F.box(P_, 'red', u - .05, u + .05, 0, .045, z - .05, z + .05); F.quad(P_, pmat('call'), u - .05, u + .05, .0465, z - .05, z + .05, True)
 def strobe(F, u, z): F.box(P_, 'red', u - .05, u + .05, 0, .05, z - .055, z + .055); P_.cyl('blk', F.p(u, .05, z), F.p(u, .062, z), .03, n=16)
 def exting(F, u, z=1.21):
-    a = lambda dz, du=0, n=.10: F.p(u + du, n, z + dz); X_.cyl('blk', a(0), a(.03), .078); X_.cyl('red', a(.03), a(.40), .076); X_.cyl('red', a(.40), a(.46), .076, .03); X_.cyl('steel', a(.46), a(.50), .022); X_.box('red', *[c for p in zip(F.p(u - .02, .06, 0), F.p(u + .02, .2, 0)) for c in p][:4], Z0 + z + .50, Z0 + z + .53)
-    F.quad(X_, 'white', u - .045, u + .045, .179, z + .14, z + .30); h = 1 if F.s in 'E' else -1
-    X_.tube('blk', [a(.48), a(.52, h * .06), a(.50, h * .12), a(.40, h * .15), a(.25, h * .155), a(.12, h * .15)], .011); X_.cyl('blk', a(.12, h * .15), a(.02, h * .145), .012, .020, n=10)
-def basket(x, y, r=.15, h=.36):   # سلة مثقبة بكيس أسود
-    X_.cyl('white', (x, y, Z0 + .005), (x, y, Z0 + h), r * .78, r, n=28, caps=False); X_.cyl('white', (x, y, Z0 + .004), (x, y, Z0 + .01), r * .78); X_.cyl('bag', (x, y, Z0 + h - .05), (x, y, Z0 + h + .025), r * 1.03, r * 1.10, n=24, caps=False); X_.cyl('bag', (x, y, Z0 + h - .10), (x, y, Z0 + h + .025), r * .9, r * 1.10, n=24, caps=False); X_.cyl('bag', (x, y, Z0 + h - .13), (x, y, Z0 + h - .10), r * .955, r * .965)
-    rr = random.Random(5)
-    for j in range(8):
-        for i in range(16):
-            a = 2 * math.pi * (i + .5 * (j % 2)) / 17; z = .04 + j * (h - .09) / 8; q = r * (.78 + .22 * z / h) + .0015; w = .085 + rr.random() * .05; hh = .013 + rr.random() * .008; P = []; tw = (rr.random() - .5) * .9
-            for k in range(8): t = math.pi / 4 * k; b = a + w * 1.1 * math.cos(t) * (1 + .25 * math.sin(3 * t + j)); P.append((x + q * math.cos(b), y + q * math.sin(b), Z0 + z + hh * (math.sin(t) + tw * math.cos(t))))
+    a = lambda dz, du=0, n=.10: F.p(u + du, n, z + dz); X_.cyl('blk', a(0), a(.03), .078); X_.cyl('red', a(.03), a(.40), .076, n=32); [X_.cyl('red', a(.40 + .06 * math.sin(t0)), a(.40 + .06 * math.sin(t1)), .022 + .054 * math.cos(t0), .022 + .054 * math.cos(t1), n=24, caps=False) for t0, t1 in ((i * math.pi / 10, (i + 1) * math.pi / 10) for i in range(5))]; X_.cyl('steel', a(.46), a(.50), .022); hs_ = 1 if not F.flip else -1; X_.cyl('blk', a(.485), a(.51), .014, n=12); X_.tube('red', [a(.505, 0, .07), a(.505, 0, .10), a(.500, 0, .185)], .009, 8); X_.tube('red', [a(.515, 0, .075), a(.545, 0, .11), a(.555, 0, .19)], .009, 8); X_.box('steel', *sorted((F.p(u - .03, 0, 0)[0], F.p(u + .03, .012, 0)[0])), *sorted((F.p(u - .03, 0, 0)[1], F.p(u + .03, .012, 0)[1])), Z0 + z + .42, Z0 + z + .52)
+    LB = [[F.p(u + .0775 * math.sin(math.radians(-42 + 14 * i)), .10 + .0775 * math.cos(math.radians(-42 + 14 * i)), z + h_) for i in range(7)] for h_ in (.09, .35)]; sf = 1 if not F.flip else -1
+    for i in range(6): q = [LB[0][i], LB[0][i + 1], LB[1][i + 1], LB[1][i]]; uv = [(i / 6, 0), ((i + 1) / 6, 0), ((i + 1) / 6, 1), (i / 6, 1)]; X_.poly(pmat('ext'), q if sf > 0 else q[::-1], uv if sf > 0 else [(1 - a, b) for a, b in uv[::-1]], True)
+    X_.tube('brown', [a(.50, .01, .12), a(.545, .02, .13), a(.60, -.015, .12)], .0018, 5); h = 1 if F.s in 'E' else -1
+    X_.tube('blk', [a(.485), a(.515, h * .035, .12), a(.49, h * .075, .14), a(.40, h * .088, .15), a(.25, h * .078, .165), a(.13, h * .070, .165)], .011); X_.cyl('blk', a(.13, h * .070, .165), a(.05, h * .068, .165), .012, .020, n=10)
+def basket(x, y, r=.195, h=.46):   # سلة بيضاء بثقوب بيضاوية، والكيس الأسود مقلوب على الحافة
+    b = r * .76; X_.cyl('white', (x, y, Z0 + .004), (x, y, Z0 + h), b, r, n=48, caps=False); X_.cyl('white', (x, y, Z0 + .004), (x, y, Z0 + .012), b); X_.cyl('white', (x, y, Z0 + .002), (x, y, Z0 + .022), b * 1.02, b * 1.03, n=48)
+    rr = random.Random(5); R = lambda z: b + (r - b) * z / h; rows = 9
+    for j in range(rows):
+        z = .052 + j * (h - .115) / (rows - 1); n = 15
+        for i in range(n):
+            a = 2 * math.pi * (i + .5 * (j % 2) + .10 * (rr.random() - .5)) / n; w = .0245 + .008 * rr.random(); hh = .0125 + .005 * rr.random(); tw = (rr.random() - .5) * .7; P = []
+            for k in range(12): t = 2 * math.pi * k / 12; du = w * math.cos(t) - hh * tw * math.sin(t); dz = hh * math.sin(t) + w * tw * .35 * math.cos(t); q = R(z + dz) + .0012; f = a + du / R(z); P.append((x + q * math.cos(f), y + q * math.sin(f), Z0 + z + dz))
             X_.poly('blk', P)
+    N = 48; ring = lambda q, z, wv: [(x + (q + wv * math.sin(k * 2.7 + z * 40) * .5) * math.cos(2 * math.pi * k / N), y + (q + wv * math.sin(k * 2.7 + z * 40) * .5) * math.sin(2 * math.pi * k / N), Z0 + z + wv * math.sin(k * 1.9)) for k in range(N)]
+    L = [ring(R(h - .065) + .006, h - .065, .008), ring(R(h - .03) + .008, h - .03, .003), ring(r + .010, h + .004, .002), ring(r + .004, h + .014, .002), ring(r - .008, h + .006, .002), ring(r - .022, h - .10, .006), ring(r * .72, h - .20, .008)]
+    for A, B in zip(L, L[1:]): [X_.poly('bag', [A[k], A[(k + 1) % N], B[(k + 1) % N], B[k]], smooth=True) for k in range(N)]
+    X_.poly('bag', L[-1])
 def rollup(k, x, y, w=.85, h=1.98, lean=.16, yaw=0, back=1):   # رول أب أمام جدار الجنوب
     c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); q = lambda u, v, z: (x + u * c - v * s, y + u * s + v * c, Z0 + z)
     def bx(m, u0, u1, v0, v1, z0, z1):
@@ -237,29 +289,36 @@ wall(FS1, CW, mx(-5.0)); boards(FS1, mx(-7.74), mx(-5.98), 'p_offer', 'p_plain',
 rollup('r_vol', mx(.43), my(-5.17), .95, 2.08, .07, -6); rollup('r_rob', mx(-2.27), my(-5.24), .85, 2.06, .08, 3); rollup('r_body', mx(2.62), my(-5.16), .82, yaw=-3); rollup('r_purp', mx(3.30), my(-5.22), .82, yaw=-3, h=1.92); rollup('r_chem', mx(-5.10), my(-5.17), .80, yaw=10)
 # النهاية الغربية: دورة المياه، دولاب الحريق، وفصول الغرب
 WY = my(-3.616), my(-2.872); Wd = [(-1.70, -.89), (3.784, 4.664), (9.36, 10.264), (14.94, 15.81), (20.42, 21.28)]; Ww = [(-.44, 1.83), (5.136, 7.42), (10.72, 12.98), (16.27, 18.52)]
+# القاعات المؤكدة من الصور. None = لم تُصوّر لوحتها بعد. (لوحة، جدول، ملصق رقم الباب، ملصق الترحيب، الزجاج)
+RW = [(None, None, 'w_a', 'viso'), (None, None, 'w_b', 'vis'), (106, 205, 'w_b', 'visd'), (205, 203, 'w_b', 'vis'), (207, 201, 'w_a', 'visc')]   # الغرب من الجنوب للشمال
+RE = [(None, None, 'w_a', 'vis'), (None, None, 'w_a', 'vis'), (None, None, 'w_a', 'vis'), (204, 204, 'w_b', 'vis'), (206, 202, None, 'visc')]      # الشرق من الجنوب للشمال
 wall(FCW, SW, CN, [(*WY, 0, 2.2)] + [(cy(a), cy(b), 0, 2.2) for a, b in Wd] + [(cy(a), cy(b), 1.25, 1.71) for a, b in Ww])
 CB = (WY[1] + .005, cy(-1.72)); F = Fr('W', CW + .22); F.box(W, 'wall', *CB, -.22, 0, 0, HT + .1); HY = my(-2.744), my(-1.936)
 F.box(W, 'gran', *CB, 0, .018, BASE, .95); F.box(W, 'black', *CB, 0, .024, 0, BASE); F.box(W, 'black', HY[0] - .10, HY[1] + .10, 0, .036, .93, 1.032); [F.box(W, 'black', a, b, 0, .036, z0, CAP1) for a, b, z0 in ((CB[0], HY[0] - .10, CAP0), (HY[0] - .10, HY[0], 1.032), (HY[1], HY[1] + .10, 1.032), (HY[1] + .10, CB[1], CAP0))]; F.box(W, 'gran', CB[0], HY[0] - .1, 0, .018, .95, CAP0); F.box(W, 'gran', HY[1] + .1, CB[1], 0, .018, .95, CAP0)
 F.box(D_, 'slot', HY[0] + .02, HY[1] - .02, 0, .05, 1.05, 1.86); [F.box(D_, 'steel', a, b, 0, .062, c, d) for a, b, c, d in ((HY[0], HY[0] + .035, 1.034, 1.88), (HY[1] - .035, HY[1], 1.034, 1.88), (HY[0] + .035, HY[1] - .035, 1.034, 1.065), (HY[0] + .035, HY[1] - .035, 1.85, 1.88))]; [F.box(D_, 'steelb', a, b, .05, .058, 1.07, 1.84) for a, b in ((HY[0] + .042, HY[0] + .305), (HY[0] + .325, HY[1] - .042))]; [X_.cyl('blk', F.p(HY[0] + v, .058, 1.48), F.p(HY[0] + v, .066, 1.48), .028) for v in (.24, .40)]; F.box(P_, 'red', HY[0] + .60, HY[0] + .78, .058, .0585, 1.60, 1.615)
-basket(CW + .52, my(-2.23), .195, .46)
+basket(CW + .54, my(-2.23), .212, .50)
 for a, b in ((WY[0], WY[0] + .085), (WY[1] - .085, WY[1])): FCW.box(D_, 'dframe', a, b, -TH, .022, 0, 2.2)
 FCW.box(D_, 'dframe', WY[0] + .085, WY[1] - .085, -TH, .022, 2.115, 2.2)
-for i, (a, b) in enumerate(Wd): door(FCW, cy(a), cy(b), 2.2, 'dark', 0 if i != 3 else 1, 60 if i == 3 else 0, .21, 'w_a' if i < 1 else 'w_b', 'viso' if i in (0,) else 'vis')
+for (a, b), (rm, tg, ps, vs) in zip(Wd, RW): cdoor(FCW, cy(a), cy(b), 2.2, 1, tg, ps, vs, .022 if rm in (205, 106) else .014)
 for a, b in Ww: window(FCW, cy(a), cy(b), m='film' if a < 14 else 'filmg')
-for a in (-.665, 4.93, 10.49, 16.05, 20.02): sign(FCW, 's_cls', cy(a), 1.79, .34); paper(FCW, cy(a))
-for a in (2.42, 8.97, 19.28): socket(FCW, cy(a))
+for a, (rm, *_) in zip((-.665, 4.93, 10.49, 16.05, 20.205), RW): plate(FCW, 's_%d' % rm if rm else 's_cls', cy(a)); sched(FCW, 'a4_%d' % rm if rm else 'a4', cy(a))
+for a in (2.42, 8.97, 19.40): socket(FCW, cy(a))
 # شرق ممر الفصول
 Ed = [(-1.86, -.985), (3.76, 4.64), (9.38, 10.28), (14.98, 15.88), (20.42, 21.28)]; Ew = [(-.544, 1.76), (5.10, 7.36), (10.73, 13.01), (16.33, 18.65)]
 wall(FCE, NW, CN, [(cy(a), cy(b), 0, 2.2) for a, b in Ed] + [(cy(a), cy(b), 1.25, 1.71) for a, b in Ew], b0=TH)
-for i, (a, b) in enumerate(Ed): door(FCE, cy(a), cy(b), 2.2, 'dark', 0, 9 if i == 4 else 0, .21, 'w_b' if i == 3 else 'w_a' if i < 4 else None, 'viso' if i == 3 else 'vis')
+for (a, b), (rm, tg, ps, vs) in zip(Ed, RE): cdoor(FCE, cy(a), cy(b), 2.2, 1, tg, ps, vs, .022 if rm == 204 else .014)
 for a, b in Ew: window(FCE, cy(a), cy(b))
-for a in (-.775, 4.86, 10.49, 16.09, 20.15): sign(FCE, 's_cls', cy(a), 1.79, .34); paper(FCE, cy(a))
-exting(FCE, cy(14.80), 1.20); basket(CE - .26, cy(14.72), .195, .46)
+for a, (rm, *_) in zip((-.775, 4.86, 10.49, 16.09, 20.205), RE): plate(FCE, 's_%d' % rm if rm else 's_cls', cy(a)); sched(FCE, 'a4_%d' % rm if rm else 'a4', cy(a))
+exting(FCE, cy(14.80), 1.20); basket(CE - .29, cy(14.72), .212, .50)
+for F_, dd in ((FCW, Wd), (FCE, Ed)):
+    for (a, b), (c, d) in zip(dd, dd[1:]): seams(F_, cy(b), cy(c))
 # نهاية ممر الفصول: مخرج الطوارئ
 cx = lambda x: CE + (x + 7.385) * KC; EX = cx(-9.665), cx(-8.825); wall(FCN, CW, CE, [(*EX, 0, 2.2)], w=False); FCN.box(W, 'black', EX[1], CE, 0, .024, 0, BASE); FCN.box(W, 'black', CW, EX[0], 0, .024, 0, BASE)
 for a, b in ((EX[0], EX[0] + .10), (EX[1] - .08, EX[1])): FCN.box(D_, 'gframe', a, b, -TH, .03, 0, 2.2)
 FCN.box(D_, 'gframe', EX[0] + .10, EX[1] - .08, -TH, .03, 2.12, 2.2); FCN.pic('exit', cx(-9.39), cx(-9.10), .04, 2.255, 2.44, .04, 'blk', .2); strobe(FCN, cx(-8.59), 2.25); callpt(FCN, cx(-8.59), 1.28)
-L = Hin(FCN, EX[0] + .10, -TH, 84, 1); L.box(D_, 'gdoor', EX[0] + .10, EX[1] - .08, -TH - .045, -TH, .012, 2.10); L.box(D_, 'red', EX[0] + .2, EX[1] - .2, -TH - .10, -TH - .06, .98, 1.03)
+L = Hin(FCN, EX[0] + .10, -TH, 84, 1); L.box(D_, 'gdoor', EX[0] + .10, EX[1] - .08, -TH - .045, -TH, .012, 2.10); n_ = -TH; L.box(D_, 'alu', EX[0] + .16, EX[1] - .24, n_, n_ + .055, .985, 1.045); L.box(D_, 'rub', EX[1] - .24, EX[1] - .11, n_, n_ + .062, .980, 1.050); L.box(D_, 'white', EX[1] - .20, EX[1] - .13, n_ + .062, n_ + .063, .995, 1.035)
+for z in (.30, 1.10, 1.88):   # مفصلات
+    D_.cyl('steel', FCN.p(EX[0] + .100, -TH + .012, z - .055), FCN.p(EX[0] + .100, -TH + .012, z + .055), .008, n=12); FCN.box(D_, 'steel', EX[0] + .1005, EX[0] + .103, -TH + .02, -TH + .062, z - .055, z + .055); L.box(D_, 'steel', EX[0] + .108, EX[0] + .150, n_, n_ + .003, z - .055, z + .055)
 
 # ================= السقف =================
 def tray(x0, x1, y0, y1, ox0, ox1, oy0, oy1):
@@ -283,8 +342,18 @@ for x, y in ((-5.53, -2.96), (-3.25, -2.96), (-.65, -2.96), (3.14, -2.53), (5.31
 for x, y in ((-5.2, -3.8), (-1.3, -3.8), (.7, -3.8), (2.6, -3.8), (3.5, -3.85), (7.4, -3.4), (-2.9, -2.45), (9.1, -4.8)): (smoke if x in (-5.2, 2.6) else sprk)(mx(x), my(y))
 dome(mx(6.7), my(-3.86)); dome(mx(-9.25), my(-2.97))
 LCX = cx(-8.51)
-for y in (-.52, 3.17, 5.09, 6.49, 8.81, 11.68, 13.07, 14.96, 16.83, 18.71): lamp(LCX, cy(y))
-for y in (-1.10, .33, 2.67, 7.83, 12.40, 14.30, 16.20, 19.35): diff(LCX, cy(y))
+import numpy as _np
+_ly = [cy(y) for y in (-.52, 3.17, 5.09, 6.49, 8.81, 11.68, 13.07, 14.96, 16.83, 18.71)]; _ph = _np.angle(sum(_np.exp(2j * _np.pi * y / .6) for y in _ly)) / (2 * _np.pi) * .6   # طور شبكة البلاط من مواقع الإضاءات
+snap = lambda y: round((y - _ph) / .6) * .6 + _ph
+tx0, tx1, ty0, ty1 = cx(-9.21), cx(-7.84), cy(-1.6), cy(20.9); zc = Z0 + HT
+for x in (LCX - .3, LCX + .3): C_.box('groove', x - .0014, x + .0014, ty0, ty1, zc - .0012, zc + .001)
+_y = snap(ty0) - .3
+while _y < ty1:
+    if _y > ty0: C_.box('groove', tx0, tx1, _y - .0014, _y + .0014, zc - .0012, zc + .001)
+    _y += .6
+for x in (tx0, tx1): C_.box('edge', x - .004, x + .004, ty0, ty1, zc - .003, zc + .001)
+for y in (-.52, 3.17, 5.09, 6.49, 8.81, 11.68, 13.07, 14.96, 16.83, 18.71): lamp(LCX, snap(cy(y)))
+for y in (-1.10, .33, 2.67, 7.83, 12.40, 14.30, 16.20, 19.35): diff(LCX, snap(cy(y)))
 for i, y in enumerate((1.8, 4.6, 7.3, 10.05, 12.0, 14.0, 17.8, 20.7)): (smoke if i in (0, 4) else sprk)(LCX, cy(y))
 
 # ================= المكتب الزجاجي =================
@@ -344,11 +413,7 @@ o = CW - TH; shell(o - 3.0, o, WY[0] - 1.4, WY[1] + 1.2, 'pink', 'tilep', skip='
 xn = o - 3.0
 for y in (WY[0] + .50, WY[0] + 1.20, WY[0] + 1.90): X_.cyl('white', (xn + .16, y, Z0), (xn + .16, y, Z0 + .70), .07, .085); X_.cyl('white', (xn + .24, y, Z0 + .70), (xn + .24, y, Z0 + .84), .11, .25); X_.cyl('pink', (xn + .24, y, Z0 + .835), (xn + .24, y, Z0 + .842), .20); X_.tube('steel', [(xn + .05, y, Z0 + .84), (xn + .05, y, Z0 + .97), (xn + .18, y, Z0 + .97)], .012)
 W.box('tileb', xn, o, WY[1] + 1.19, WY[1] + 1.199, Z0 + .95, Z0 + 1.25); W.box('tileb', xn + .001, xn + .006, WY[0] - 1.4, WY[1] + 1.2, Z0 + .95, Z0 + 1.25); X_.box('tilew', o - 1.5, o - .10, WY[0] + .02, WY[0] + .12, Z0, Z0 + 1.18); [FL_.box('grout', o - 2.6, o, WY[0] - 1.4 + .3 * i, WY[0] - 1.398 + .3 * i, Z0 + .0032, Z0 + .0036) for i in range(12)]; [FL_.box('grout', o - .3 * i - .002, o - .3 * i, WY[0] - 1.4, WY[1] + 1.2, Z0 + .0032, Z0 + .0036) for i in range(1, 9)]
-c0, c1 = cy(10.4), cy(15.95); shell(o - 6.2, o, c0, c1, skip='e'); RL.append((o - 2.5, (c0 + c1) / 2, 90, (1, .97, .9)))
-for i in range(4):
-    for j in range(4): x, y = o - 1.2 - i * 1.25, c1 - .9 - j * 1.35; X_.box('dtop', x - .22, x + .22, y - .33, y + .33, Z0 + .72, Z0 + .75); X_.box('desk', x - .20, x + .20, y - .31, y + .31, Z0 + .58, Z0 + .72); [X_.cyl('blk', (x + a * .19, y + b * .29, Z0), (x + a * .19, y + b * .29, Z0 + .6), .013, n=8) for a in (-1, 1) for b in (-1, 1)]; X_.box('desk', x - .62, x - .24, y - .19, y + .19, Z0 + .43, Z0 + .46); X_.box('desk', x - .64, x - .61, y - .19, y + .19, Z0 + .46, Z0 + .82)
 r0, r1 = wd[1][0] - .3, wd[1][1] + 1.6; shell(r0, r1, NE + TH, NE + TH + 3.4, skip='s'); RL.append(((r0 + r1) / 2, NE + 2, 60, (1, .98, .93))); X_.box('woodd', r1 - 1.9, r1 - .4, NE + 2.2, NE + 2.9, Z0, Z0 + .75)
-e0, e1 = cy(20.3), cy(22.3); shell(CE + TH, CE + TH + 5, cy(16.6), e1, skip='w'); RL.append((CE + 2.2, cy(19.5), 70, (1, .93, .82)))
 
 # ================= درج الثانوي =================
 def stairs(x0, x1, y0, yA, yB, y1, up_right=True, n=11):
@@ -385,10 +450,10 @@ for g in (W, D_, P_, C_, X_, FL_, GL): g.done()
 def area(n, x, y, z, e, sz, col=(1, .985, .97)): l = bpy.data.lights.new(n, 'AREA'); l.energy = e; l.size = sz; l.color = col; o = bpy.data.objects.new(n, l); o.location = (x, y, z); S.collection.objects.link(o); o.visible_glossy = False; o.visible_camera = False
 for i, (x, y, z) in enumerate(LI): area('F3_L%02d' % i, x, y, z, 20 if y < NW else 26, .57)
 for i, (x, y, e, c) in enumerate(RL): area('F3_R%02d' % i, x, y, Z0 + 2.45, e, .8, c)
-area('F3_esc', *area_low, 14, .5, (1, .95, .98)); S.world = bpy.data.worlds.new('F3'); S.world.color = (.05, .05, .05); bg = S.world.node_tree.nodes.get('Background') if S.world.node_tree else None
+area('F3_end', 8.8, cy(19.9), Z0 + HP - .05, 17, 1.2); area('F3_esc', *area_low, 14, .5, (1, .95, .98)); S.world = bpy.data.worlds.new('F3'); S.world.color = (.05, .05, .05); bg = S.world.node_tree.nodes.get('Background') if S.world.node_tree else None
 if bg: bg.inputs[0].default_value = (.8, .85, 1, 1); bg.inputs[1].default_value = .35
 def cam(n, loc, tgt, lens=17.9): c = bpy.data.cameras.new(n); o = bpy.data.objects.new(n, c); S.collection.objects.link(o); o.location = V(loc) + V((0, 0, Z0)); c.lens = lens; c.clip_start = .03; o.rotation_euler = (V(tgt) - V(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
-S.camera = cam('F3_main', (24.2, 9.0, 1.55), (12, 8.4, 1.15)); cam('F3_east', (22.5, 8.4, 1.55), (34, 8.2, 1.2)); cam('F3_class', (8.8, 11.6, 1.55), (8.8, 30, 1.2))
+S.camera = cam('F3_main', (24.2, 9.0, 1.55), (12, 8.4, 1.15)); cam('F3_east', (22.5, 8.4, 1.55), (34, 8.2, 1.2)); cam('F3_class', (8.8, 11.6, 1.55), (8.8, 30, 1.2)); cam('F3_class_south', (8.85, 36.6, 1.6), (8.75, 20, 1.15), 20)
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = 64; S.cycles.use_denoising = True; S.cycles.max_bounces = 7; S.cycles.diffuse_bounces = 4; S.cycles.glossy_bounces = 4; S.cycles.transparent_max_bounces = 12; S.cycles.sample_clamp_indirect = 5
 S.view_settings.view_transform = 'Standard'; S.render.resolution_x, S.render.resolution_y = 1280, 720
 if __name__ == '__main__':

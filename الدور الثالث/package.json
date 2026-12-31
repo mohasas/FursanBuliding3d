@@ -1,4 +1,9 @@
 {
   "private": true,
-  "dependencies": { "@fontsource/cairo": "^5.0.0", "@fontsource/tajawal": "^5.0.0" }
+  "dependencies": {
+    "@fontsource/cairo": "^5.0.0",
+    "@fontsource/tajawal": "^5.0.0",
+    "@fontsource/changa": "^5.0.0",
+    "@fontsource/baloo-bhaijaan-2": "^5.0.0"
+  }
 }
