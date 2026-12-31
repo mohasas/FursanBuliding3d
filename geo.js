@@ -5,7 +5,7 @@ var inWorker=typeof document==='undefined';if(inWorker)importScripts(g.location.
 function decode(u8,o){   // o: lo بداية الإحداثيات، sz مداها، K التوسيع، org أصل كل قسم، ext خارجي
  var z=g.fflate.inflateSync(u8),n=new DataView(z.buffer,z.byteOffset).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(z.subarray(4,4+n))),p=4+n,tr=[];
  function u16(v,c){var s=v*c,a=new Uint16Array(s),i,j,t;for(j=0;j<c;j++){t=0;for(i=0;i<v;i++){var k=p+j*v+i;t=(t+z[k]+(z[k+s]<<8))&65535;a[i*c+j]=t;}}p+=s*2;return a;}
- h.sec.forEach(function(s){var org=o.org[s]||(s.slice(0,5)==='leaf_'?o.org.leaf:o.org.all);h[s].forEach(function(e){
+ h.sec.forEach(function(s){var org=h.org&&h.org[s]||o.org[s]||(s.slice(0,5)==='leaf_'?o.org.leaf:o.org.all);h[s].forEach(function(e){
   var v=e.v,m=e.i,q=u16(v,3),P=new Float32Array(v*3),N=new Int8Array(v*4),i,j,t;
   for(i=0;i<v;i++){P[i*3]=(q[i*3]/65535*o.sz[0]+o.lo[0]-org[0])*o.K;P[i*3+1]=q[i*3+2]/65535*o.sz[2]+o.lo[2];P[i*3+2]=(org[1]-(q[i*3+1]/65535*o.sz[1]+o.lo[1]))*o.K;
    N[i*4]=z[p+i];N[i*4+1]=z[p+2*v+i];N[i*4+2]=-(z[p+v+i]<<24>>24);if(o.ext&&e.n==='flag'){N[i*4]*=.4;N[i*4+2]*=.4;N[i*4+1]=100;}}p+=v*3;

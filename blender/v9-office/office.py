@@ -73,7 +73,7 @@ def frame(x0,x1,h,w=.085,t=.022,mat='dkf',dep=.13):   # إطار باب، الو
     q.quad(mat,(x0,-dep,0),(x0,t,0),(x0,t,h),(x0,-dep,h));q.quad(mat,(x1,t,0),(x1,-dep,0),(x1,-dep,h),(x1,t,h));q.quad(mat,(x0,t,h),(x1,t,h),(x1,-dep,h),(x0,-dep,h))
 def win(cx,mat,hw=1.25,z0=.80,z1=2.14,dep=.17):   # شباك 3 فوق 3، الجدار على y=S0
     x0,x1=cx-hw,cx+hw;y=S0;yf=S0-dep
-    q.quad(mat,(x0,y,z0),(x1,y,z0),(x1,yf,z0),(x0,yf,z0)) if 0 else q.quad('mbl' if mat=='wht' else 'wal',(x0,yf,z0),(x1,yf,z0),(x1,y,z0),(x0,y,z0))
+    q.quad(mat,(x0,y,z0),(x1,y,z0),(x1,yf,z0),(x0,yf,z0)) if 0 else q.quad('mbl' if mat=='wht' else mat if mat[:2]=='mr' else 'wal',(x0,yf,z0),(x1,yf,z0),(x1,y,z0),(x0,y,z0))
     q.quad(mat,(x0,yf,z0),(x0,y,z0),(x0,y,z1),(x0,yf,z1));q.quad(mat,(x1,y,z0),(x1,yf,z0),(x1,yf,z1),(x1,y,z1));q.quad(mat,(x0,y,z1),(x1,y,z1),(x1,yf,z1),(x0,yf,z1))
     f=.075;m=.095;zm=z0+(z1-z0)*.37;W=x1-x0;a=x0+f+(W-2*f-2*m)/3;b=a+m;c=x1-f-(W-2*f-2*m)/3-m;d=c+m;k=lambda *p:q.rb('dkf',*p,.006)
     y0,y1=yf-.05,yf+.022
